@@ -58,7 +58,7 @@
                         :book-href="\App\Http\Controllers\Public\EventController::bookUrl($item->event)"
                         :image="$item->event->cover_image ?? 'camp.jpg'" :image-alt="(string) $item->event->cover_image_alt"
                         :category="$item->event->category?->name ?? 'Event'" :description="$item->event->summary"
-                        :price-minor="$item->event->fromPriceMinor()" price-unit="per person" :featured="$item->event->is_featured"
+                        :price-minor="$item->event->fromPriceMinor()" :price-unit="$item->event->pageText('price_unit')" :featured="$item->event->is_featured"
                         :duration="$first ? $first->localStartsAt()->format('D j M').($item->dates->count() > 1 ? ' + '.($item->dates->count() - 1).' more' : '') : null"
                         :location="$item->event->location_name ?: $facts->location()" :video-href="$item->event->video_url" :status="$item->badge()" />
                 </li>

@@ -62,7 +62,7 @@ it('writes the new copy, keeps the price, dates and rules, and drops the old fac
 
     $page = $this->get('/events/horsemanship')->assertOk()
         ->assertSeeInOrder([
-            'Ranch &amp; Trail', 'Weekends', '2 – 31 January 2027', '10:00 AM – 1:15 PM', 'Only 7 riders per day', 'Reserve your spot',
+            'Ranch &amp; Trail', 'Any Saturday or Sunday', '2 – 31 January 2027', '10:00 AM – 1:15 PM', 'Only 7 riders per day', 'Reserve your spot',
             'What is this?', 'What will you ride?', 'How the morning flows', 'The Ranch', 'The Trail', 'What you’ll walk away with', 'Who it’s for',
             'The details', 'Maximum 7 riders per day', 'Can I come alone?', 'Choose your date', 'If you cancel, there is no refund.',
         ], false)

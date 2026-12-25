@@ -18,6 +18,9 @@
     {{-- 1. Date --}}
     <section aria-labelledby="event-date" class="flex flex-col gap-5">
         <h2 id="event-date" class="text-display-md">1. Choose a date.</h2>
+        @if ($event->pageText('price_note') !== '')
+            <p class="text-sand-dim">{{ $event->pageText('price_note') }}</p>
+        @endif
         @if ($dates->isEmpty())
             <p class="text-sand-dim">No dates are taking bookings right now. <a href="{{ route('events.show', $event) }}" class="underline underline-offset-4">Back to the event</a>.</p>
         @else
@@ -55,7 +58,7 @@
                 <li wire:key="tier-{{ $tier->id }}" class="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-line bg-earth-2 p-5">
                     <p class="flex flex-col">
                         <span class="font-semibold">{{ $tier->name }}</span>
-                        <span class="text-sm text-sand-dim"><x-money :minor="$tier->price_minor" /> per person</span>
+                        <span class="text-sm text-sand-dim"><x-money :minor="$tier->price_minor" /> {{ $event->pageText('price_unit') }}</span>
                     </p>
                     <div class="flex items-center gap-2">
                         <button type="button" wire:click="remove({{ $tier->id }})" @disabled($q === 0) class="inline-flex size-11 items-center justify-center rounded-sm border border-line-strong text-lede hover:border-sand disabled:opacity-60" aria-label="One {{ $tier->name }} fewer">−</button>

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Event price is per day (2026-12-26)
+- **Horsemanship Day** says "per person, per day" wherever its price appears, and that each date is a separate one-day event (with the price, above the dates and on the booking page). Both texts are editable per event in "Page texts".
+- Weekend events say "Any Saturday or Sunday" instead of "Weekends" and "Every Saturday and Sunday".
+
 ### Admin emails for every payment and booking (2026-12-26)
 - **Every admin** is emailed about each paid booking (card, approved bank transfer, gift voucher or credit), event balance, gift voucher sold, session booked with package credits or by an admin, cancellation, move and refund, and when an order needs attention (wrong amount, failed refund, refund request). Each shows the customer, WhatsApp number, date, people, amount and a link. "Transfer to verify" still arrives when a customer uploads a bank transfer.
 

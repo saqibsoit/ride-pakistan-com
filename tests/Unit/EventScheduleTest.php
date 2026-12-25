@@ -21,8 +21,8 @@ const JANUARY_WEEKENDS = ['2027-01-02', '2027-01-03', '2027-01-09', '2027-01-10'
 it('says every weekend when each Saturday and Sunday is a date', function (): void {
     $schedule = scheduleOf(JANUARY_WEEKENDS);
 
-    expect($schedule->sentence())->toBe('Every Saturday and Sunday, 2 – 31 January 2027, 10:00 AM – 1:15 PM')
-        ->and($schedule->heroParts(true))->toBe(['Weekends', '2 – 31 January 2027', '10:00 AM – 1:15 PM', 'Only 7 riders per day'])
+    expect($schedule->sentence())->toBe('Any Saturday or Sunday, 2 – 31 January 2027, 10:00 AM – 1:15 PM')
+        ->and($schedule->heroParts(true))->toBe(['Any Saturday or Sunday', '2 – 31 January 2027', '10:00 AM – 1:15 PM', 'Only 7 riders per day'])
         ->and($schedule->heroParts(false))->toHaveCount(3)
         ->and($schedule->groupSize())->toBe('Maximum 7 riders per day');
 });

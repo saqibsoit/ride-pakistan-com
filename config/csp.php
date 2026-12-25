@@ -19,7 +19,7 @@ declare(strict_types=1);
 |    builds, so no 'unsafe-eval' and no inline style attributes;
 |  - admin (the Filament panel): Filament evaluates Alpine expressions and
 |    uses inline style attributes, so it adds 'unsafe-eval' and
-|    'unsafe-inline' styles. The panel is behind MFA and is never framed.
+|    'unsafe-inline' styles, and blob: workers for upload previews. The panel is behind MFA and is never framed.
 |
 | Every third-party origin is listed under `third_party` with where and
 | why. Entries with `requires` are added only when that integration is
@@ -55,6 +55,8 @@ return [
         // Inline style attributes; with 'unsafe-inline' present the nonce
         // is left out of style-src (a nonce would disable 'unsafe-inline').
         'style-src' => ["'unsafe-inline'"],
+        // The upload field (FilePond) draws photo previews in a blob: worker.
+        'worker-src' => ['blob:'],
     ],
 
     // Violation reports (POST /csp-report, rate limited, logged to the

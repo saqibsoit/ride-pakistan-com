@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Filament\Resources\RideEvents\Pages\EditRideEvent;
 use App\Models\RideEvent;
+use App\Models\User;
 use App\Support\Events\EventPageTexts;
 use Livewire\Livewire;
 
@@ -53,7 +54,7 @@ it('shows no generated price and date sentence, and hides the details text when 
 
 it('saves every page text from the admin and shows it on the page', function (): void {
     $event = eptEvent();
-    eventAdmin();
+    $this->actingAs(User::factory()->admin()->withMfa()->create());
     $texts = [];
 
     foreach (array_keys(EventPageTexts::DEFAULTS) as $n => $key) {

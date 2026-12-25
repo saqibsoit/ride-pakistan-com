@@ -61,6 +61,7 @@ it('allows scripts only by nonce on public pages: no unsafe-inline or unsafe-eva
         ->toContain("object-src 'none'")
         ->toContain("base-uri 'none'")
         ->toContain("frame-ancestors 'none'")
+        ->toContain("worker-src 'self';")
         ->not->toContain("'unsafe-eval'")
         ->not->toContain("'unsafe-inline'");
 });
@@ -98,12 +99,13 @@ it('lists only the configured vendor after consent', function (): void {
     expect($policy)->toContain('googletagmanager')->not->toContain('facebook');
 });
 
-it('gives the admin panel unsafe-eval and inline styles, nothing else extra', function (): void {
+it('gives the admin panel unsafe-eval, inline styles and blob workers, nothing else extra', function (): void {
     $admin = User::factory()->admin()->withMfa()->create();
 
     $policy = (string) $this->actingAs($admin)->get('/test-admin')->headers->get('Content-Security-Policy');
 
     expect($policy)->toContain("'unsafe-eval'")
+        ->toContain("worker-src 'self' blob:")
         ->toContain("style-src 'self' 'unsafe-inline'")
         ->toContain("frame-ancestors 'none'")
         ->not->toContain('bunny')

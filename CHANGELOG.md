@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Editable event page texts (2026-12-26)
 - **Event pages:** the generated "It costs ... Every Saturday and Sunday ..." sentences under "The details" are gone. Price, dates and place are still listed right below.
 - **Admin:** a new "Page texts" tab on each event edits the text under "The details", the date lines, and every heading, label and button. Programme and FAQ headings are in the Content tab. Empty fields use the default wording.
+- **Fixed:** uploaded photos show their preview in the admin again. The security policy blocked the background worker that draws it; admin pages now allow it, public pages don't.
 
 ### Event page redesign and 100% advance (2026-12-25)
 - **Event pages** have a new premium layout and look: full-photo hero, "What is this?", "What will you ride?", "How the morning flows" with a photo per part, "What you'll walk away with", "Who it's for", "The details", FAQ, dates and booking. Every section is edited in Admin → Content → Events and hidden when empty. New hero fields and a "Show riders per day" switch.

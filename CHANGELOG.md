@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Admin email for card payments (2026-12-26)
+- **Admins** get a "New paid booking" email when a booking is paid by card or fully covered by a gift voucher or credit, and "Balance paid" when an event balance is paid online: customer, WhatsApp number, event or session, date, people, amount and a link to the order. Bank transfers keep their "Transfer to verify" email.
+
 ### Editable event page texts (2026-12-26)
 - **Event pages:** the generated "It costs ... Every Saturday and Sunday ..." sentences under "The details" are gone. Price, dates and place are still listed right below.
 - **Admin:** a new "Page texts" tab on each event edits the text under "The details", the date lines, and every heading, label and button. Programme and FAQ headings are in the Content tab. Empty fields use the default wording.

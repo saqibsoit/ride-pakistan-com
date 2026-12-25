@@ -8,6 +8,7 @@
     'fromMinor',
     'bookHref',
     'unit' => 'per rider',
+    'variant' => 'primary',
     'label' => 'Book now',
 ])
 
@@ -18,6 +19,6 @@
             <x-money :minor="$fromMinor" class="font-display text-display-xs font-black" />
             @if ($unit)<span class="text-xs text-sand-dim">{{ $unit }}</span>@endif
         </p>
-        <x-button :href="$bookHref">{{ $label }}</x-button>
+        <x-button :href="$bookHref" :variant="$variant">{{ $label }}</x-button>
     </div>
 </aside>

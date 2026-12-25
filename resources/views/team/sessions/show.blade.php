@@ -135,7 +135,7 @@
                                 <div>
                                     <dt class="text-sm text-sand-dim">Payment</dt>
                                     <dd>
-                                        @if ($booking->order?->deposit_percent !== null)
+                                        @if ($booking->order?->takesDeposit())
                                             Deposit paid{{ $isAdmin ? ' ('.\App\Support\Money::format($booking->order->amount_minor).')' : '' }}.
                                         @else
                                             Paid in full.

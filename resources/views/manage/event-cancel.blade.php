@@ -14,13 +14,15 @@
                 <p class="font-display text-display-sm font-extrabold">There is no refund.</p>
             @endif
             <p class="text-sm text-sand-dim">
-                @if ($order->deposit_percent !== null)
+                @if ($order->takesDeposit())
                     The deposit is non-refundable.
                 @endif
                 @if ($quote['cutoff'])
                     {{ $quote['before_cutoff'] ? 'You are cancelling before the cutoff ('.$quote['cutoff']->setTimezone($tz)->format('D j M Y, H:i').').' : 'The cutoff for a refund was '.$quote['cutoff']->setTimezone($tz)->format('D j M Y, H:i').'.' }}
                 @endif
-                Any balance not yet paid is no longer owed.
+                @if ($order->takesDeposit())
+                    Any balance not yet paid is no longer owed.
+                @endif
             </p>
         </div>
 

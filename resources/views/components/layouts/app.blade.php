@@ -11,6 +11,9 @@
     Pages that render Livewire components pass `livewire`: they load
     resources/js/livewire.js (Livewire + its bundled Alpine) instead of
     app.js, so Alpine is only ever loaded once.
+
+    `theme="ranch"` (event pages) swaps the colour and font tokens for that
+    page (resources/css/tokens.css) and preloads its fonts instead.
 --}}
 @props([
     'seo' => null,
@@ -19,6 +22,7 @@
     'overlayHeader' => false,
     'robots' => null,
     'livewire' => false,
+    'theme' => null,
 ])
 
 @php
@@ -37,8 +41,9 @@
     <x-seo.head :seo="$seo" />
     <meta name="theme-color" content="{{ config('site.theme_color') }}">
 
-    <link rel="preload" href="{{ Vite::asset('resources/fonts/big-shoulders-display.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ Vite::asset('resources/fonts/instrument-sans.woff2') }}" as="font" type="font/woff2" crossorigin>
+    @foreach ($theme === 'ranch' ? ['cinzel', 'jost'] : ['big-shoulders-display', 'instrument-sans'] as $font)
+        <link rel="preload" href="{{ Vite::asset('resources/fonts/'.$font.'.woff2') }}" as="font" type="font/woff2" crossorigin>
+    @endforeach
     {{-- Page-specific hints, e.g. the hero image preload (milestone 11). --}}
     @stack('head')
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
@@ -70,7 +75,7 @@
         <script type="application/json" id="rp-tracking" @nonce>@json($trackingConfig)</script>
     @endif
 </head>
-<body class="flex min-h-svh flex-col">
+<body class="flex min-h-svh flex-col" @if ($theme) data-theme="{{ $theme }}" @endif>
     <a href="#main" class="sr-only z-50 rounded-sm bg-sand px-4 py-3 font-semibold text-earth focus:not-sr-only focus:fixed focus:top-4 focus:left-4">Skip to content</a>
 
     <x-site-header :overlay="$overlayHeader" />

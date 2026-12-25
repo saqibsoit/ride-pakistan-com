@@ -34,7 +34,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * Content blocks ($blocks) are a sortable list of {type, data}:
  * programme {items: [{time, activity}]}, included {included: [], not_included: []},
  * bring {items: []}, dress_code {text, items: []}, requirements {level, age, fitness},
- * faq {items: [{question, answer}]}, location {text}, photos {images: [{image, alt}]}.
+ * faq {items: [{question, answer}]}, location {text}, photos {images: [{image, alt}]},
+ * and the story sections, each with an optional {heading}: about {text},
+ * ride {text}, flow {parts: [{label, title, image, alt, items: [{title, text}]}]},
+ * takeaways {items: []}, audience {text}.
  *
  * Questions ($questions): [{key, label, type, options: [], required, scope}].
  *
@@ -43,6 +46,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $title
  * @property int|null $ride_event_category_id
  * @property RideEventStatus $status
+ * @property string|null $hero_eyebrow
+ * @property string|null $hero_heading the big title on the page (empty = the event title)
+ * @property string|null $hero_intro
+ * @property bool $show_group_size show "Only N riders per day" (the dates' capacity)
  * @property string|null $summary
  * @property string|null $description
  * @property string|null $location_name
@@ -89,6 +96,10 @@ class RideEvent extends Model
         'slug',
         'title',
         'ride_event_category_id',
+        'hero_eyebrow',
+        'hero_heading',
+        'hero_intro',
+        'show_group_size',
         'summary',
         'description',
         'location_name',
@@ -127,6 +138,7 @@ class RideEvent extends Model
         'min_per_booking' => 1,
         'booking_closes_hours' => 24,
         'waitlist_enabled' => false,
+        'show_group_size' => false,
         'is_featured' => false,
         'sort' => 0,
     ];
@@ -138,6 +150,12 @@ class RideEvent extends Model
             foreach (['gallery', 'blocks', 'questions'] as $attribute) {
                 $value = $event->getAttribute($attribute);
                 $event->setAttribute($attribute, is_array($value) && $value !== [] ? array_values($value) : null);
+            }
+
+            // A 100 % advance is full payment: one way to store it, so nothing
+            // downstream ever sees a deposit with no balance.
+            if ($event->payment_mode === EventPaymentMode::Deposit && (int) $event->deposit_percent >= 100) {
+                $event->payment_mode = EventPaymentMode::Full;
             }
 
             if ($event->payment_mode === EventPaymentMode::Full) {
@@ -241,11 +259,11 @@ class RideEvent extends Model
         return $this->status === RideEventStatus::Published;
     }
 
-    /** Deposit percentage charged at booking, or null for full payment. */
+    /** Deposit percentage charged at booking (1 to 99), or null for full payment (100 % is full payment). */
     public function depositPercent(): ?int
     {
-        return $this->payment_mode === EventPaymentMode::Deposit && $this->deposit_percent !== null
-            ? max(1, min(99, $this->deposit_percent))
+        return $this->payment_mode === EventPaymentMode::Deposit && $this->deposit_percent !== null && $this->deposit_percent < 100
+            ? max(1, $this->deposit_percent)
             : null;
     }
 
@@ -385,6 +403,7 @@ class RideEvent extends Model
             'booking_opens_at' => 'immutable_datetime',
             'booking_closes_hours' => 'integer',
             'waitlist_enabled' => 'boolean',
+            'show_group_size' => 'boolean',
             'is_featured' => 'boolean',
             'sort' => 'integer',
             'archived_at' => 'immutable_datetime',

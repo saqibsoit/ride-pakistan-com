@@ -65,13 +65,19 @@ final class PublicContentObserver
             }
         }
 
-        // Event content blocks (decided 2026-11-22): photos blocks hold [{image, alt}, ...].
+        // Event content blocks (decided 2026-11-22): photos blocks hold [{image, alt}, ...], flow parts one image each.
         if ($model->wasChanged('blocks') || $model->wasRecentlyCreated) {
             $blocks = $model->getAttribute('blocks');
 
             foreach (is_array($blocks) ? $blocks : [] as $block) {
-                if (is_array($block) && ($block['type'] ?? null) === 'photos') {
-                    foreach ((array) ($block['data']['images'] ?? []) as $item) {
+                $list = match (is_array($block) ? ($block['type'] ?? null) : null) {
+                    'photos' => 'images',
+                    'flow' => 'parts',
+                    default => null,
+                };
+
+                if ($list !== null) {
+                    foreach ((array) ($block['data'][$list] ?? []) as $item) {
                         $paths[] = is_array($item) ? ($item['image'] ?? null) : null;
                     }
                 }

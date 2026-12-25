@@ -22,7 +22,7 @@ final class EventTerms
      */
     public static function lines(RideEvent $event, ?Order $order = null): array
     {
-        $deposit = $order !== null ? $order->deposit_percent : $event->depositPercent();
+        $deposit = $order !== null ? ($order->takesDeposit() ? $order->deposit_percent : null) : $event->depositPercent();
         $kept = (int) ($order->meta['non_refundable_percent'] ?? $event->non_refundable_percent);
         $days = (int) ($order->meta['cancellation_cutoff_days'] ?? $event->cancellation_cutoff_days);
         $daysText = $days.' '.Str::plural('day', $days);
@@ -54,7 +54,7 @@ final class EventTerms
     /** "PKR 5,000 deposit now, PKR 5,000 on the day" for an order. */
     public static function paymentSummary(Order $order): string
     {
-        if ($order->deposit_percent === null || $order->balance_minor <= 0) {
+        if (! $order->takesDeposit()) {
             return Money::format($order->amount_minor, $order->currency).' now';
         }
 

@@ -17,11 +17,14 @@ Thank you. We've received your payment for order **{{ $order->reference }}**.
 @foreach ($order->discounts as $line)
 | {{ $line->label }} | − {{ \App\Support\Money::format($line->amount_minor, $order->currency) }} |
 @endforeach
-| **{{ $order->amount_minor === 0 ? 'Left to pay' : 'Paid' }}** | **{{ \App\Support\Money::format($order->amount_minor, $order->currency) }}** |
-@elseif ($event && $order->balance_minor > 0)
+| **{{ $order->amount_minor === 0 ? 'Left to pay' : ($event && ! $order->takesDeposit() ? 'Paid in full' : 'Paid') }}** | **{{ \App\Support\Money::format($order->amount_minor, $order->currency) }}** |
+@elseif ($event && $order->takesDeposit())
 | {{ $order->productName() }} | {{ \App\Support\Money::format($order->priceMinor(), $order->currency) }} |
 | **Deposit paid ({{ $order->deposit_percent }}%, non-refundable)** | **{{ \App\Support\Money::format($order->amount_minor, $order->currency) }}** |
 | Balance still to pay | {{ \App\Support\Money::format($order->balance_minor, $order->currency) }} |
+@elseif ($event)
+| {{ $order->productName() }} | {{ \App\Support\Money::format($order->priceMinor(), $order->currency) }} |
+| **Paid in full** | **{{ \App\Support\Money::format($order->amount_minor, $order->currency) }}** |
 @else
 | {{ $order->productName() }} | {{ \App\Support\Money::format($order->amount_minor, $order->currency) }} |
 @endif

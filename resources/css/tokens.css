@@ -27,11 +27,14 @@
     --color-error: #e8917a;
     --color-success: #a8c49a;
     --color-warning: #e2b75e;
+    /* Event pages (data-theme='ranch' below); 8.1:1 on that theme's earth. */
+    --color-gold: #c9a46a;
 
     /* Fonts --------------------------------------------------------------- */
     --font-*: initial;
     --font-display: 'Big Shoulders Display', 'Big Shoulders Display Fallback Narrow', 'Big Shoulders Display Fallback', 'Arial Narrow', sans-serif;
     --font-body: 'Instrument Sans', 'Instrument Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
+    --font-accent: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
     --default-font-family: var(--font-body);
 
     /* Type scale (fluid) -------------------------------------------------- */
@@ -106,4 +109,32 @@
             transform: none;
         }
     }
+}
+
+/*
+ * Event pages (/events/{slug}, decided 2026-12-25): the Instagram carousel
+ * look. The same token names with other values, set on <body> by
+ * <x-layouts.app theme="ranch">, so every shared component follows and no
+ * other page changes.
+ *
+ * Contrast on earth (#120F0C): sand 16:1 · sand-dim 9:1 · gold 8.1:1.
+ */
+[data-theme='ranch'] {
+    --color-earth: #120f0c;
+    --color-earth-2: #1c1814;
+    --color-sand: #f4ecdd;
+    --color-sand-dim: rgb(244 236 221 / 0.76);
+    --color-line: rgb(201 164 106 / 0.28);
+    --color-line-strong: rgb(201 164 106 / 0.6);
+
+    --font-display: 'Cinzel', 'Cinzel Fallback', Georgia, serif;
+    --font-body: 'Jost', 'Jost Fallback', 'Helvetica Neue', Arial, sans-serif;
+
+    /* Cinzel is much wider than Big Shoulders. */
+    --text-display-xs: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    --text-display-sm: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+    --text-display-md: clamp(1.625rem, 1.35rem + 1.2vw, 2.375rem);
+    --text-display-lg: clamp(1.75rem, 1.35rem + 1.8vw, 3rem);
+    --text-hero: clamp(2.75rem, 11vw, 6.5rem);
+    --tracking-display: 0.02em;
 }

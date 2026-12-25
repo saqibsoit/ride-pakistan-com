@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Orders\Schemas;
 
+use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Support\Money;
 use Filament\Infolists\Components\TextEntry;
@@ -36,6 +37,9 @@ class OrderInfolist
                     TextEntry::make('product_name')->label('Product (as bought)'),
                     TextEntry::make('amount_minor')->label('Charged (after discounts)')
                         ->formatStateUsing(fn (Order $record): string => Money::format($record->amount_minor, $record->currency)),
+                    TextEntry::make('event_payment')->label('Event payment')
+                        ->state(fn (Order $record): string => self::eventPayment($record))
+                        ->visible(fn (Order $record): bool => $record->isEvent()),
                     TextEntry::make('amount_refunded_minor')->label('Refunded')
                         ->formatStateUsing(fn (Order $record): string => Money::format($record->amount_refunded_minor, $record->currency)),
                     TextEntry::make('created_at')->label('Created')->dateTime('j M Y H:i', timezone: $tz),
@@ -104,5 +108,21 @@ class OrderInfolist
         }
 
         return $lines;
+    }
+
+    /** "Paid in full", or the deposit and where its balance stands. */
+    private static function eventPayment(Order $order): string
+    {
+        if (! $order->takesDeposit()) {
+            return match ($order->status) {
+                OrderStatus::Paid => 'Paid in full',
+                default => 'Full payment at booking ('.$order->status->getLabel().')',
+            };
+        }
+
+        $status = $order->balance?->status->getLabel() ?? 'Balance due after the deposit';
+
+        return $order->deposit_percent.'% deposit '.Money::format($order->amount_minor, $order->currency)
+            .'. '.$status.': '.Money::format($order->balance_minor, $order->currency);
     }
 }

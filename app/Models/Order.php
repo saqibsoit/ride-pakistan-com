@@ -168,6 +168,12 @@ class Order extends Model
         return $this->ride_event_id !== null;
     }
 
+    /** Part of the price is paid later. False once the "deposit" is the whole price: then it is paid in full. */
+    public function takesDeposit(): bool
+    {
+        return $this->deposit_percent !== null && $this->balance_minor > 0;
+    }
+
     /** The price after discounts: what is charged at checkout plus any balance. */
     public function priceMinor(): int
     {

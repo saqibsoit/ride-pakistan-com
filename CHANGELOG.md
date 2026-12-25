@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Event page redesign and 100% advance (2026-12-25)
+- **Event pages** have a new premium layout and look: full-photo hero, "What is this?", "What will you ride?", "How the morning flows" with a photo per part, "What you'll walk away with", "Who it's for", "The details", FAQ, dates and booking. Every section is edited in Admin → Content → Events and hidden when empty. New hero fields and a "Show riders per day" switch.
+- **Horsemanship Day** has its new "Ranch & Trail" copy: outride about 1 hour, no photo shoot, no compulsory dress code or checkbox, no dietary question, venue "Yashwala Ranch by Ride Pakistan", new title and description for search.
+- **Fixed:** the event advance can be set to 100%. The admin field stopped at 99 and the model cut anything higher to 99. 100% is saved as full payment: one charge, no balance, "Paid in full" in emails, the booking page, the run sheet and the admin order.
+
 ### Changed
 - Events on the home page and in the menu (decided 2026-11-22): the next event now sits right after the hero as a spotlight (photo, category, summary, each date with its availability, price and deposit, "Book your place" and "Event details"), with any other events as cards below. The section, and the "Events" link in the header (after Experiences) and footer, appear only while an event has a date to come, so nothing shows when there is no active event. The desktop menu spacing tightens below `xl` to fit the extra link.
 - Sessions run every day (decided 2026-11-16), so the site no longer says "weekend". The schedule wording comes from the active schedule rules and reads "every day, 8–10 am or 3–5 pm" and "Daily" once rules cover all seven days. The home page "This weekend" strip is now "Coming up" (today and the next two days), and `/schedule` stops highlighting Saturday and Sunday. Copy updated in the hero, steps, answer blocks, FAQ intro, SEO defaults (tagline, title, description), `llms.txt`, the booking flow, the weather email and the styleguide. A migration rewrites the shipped database text (private session description, expeditions page, one Terms sentence and its date, now 16 November 2026) where it still holds the old wording. The team dashboard keeps its "This weekend" card.

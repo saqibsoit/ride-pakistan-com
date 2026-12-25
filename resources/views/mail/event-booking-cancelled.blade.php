@@ -11,14 +11,16 @@ Part of it was paid by bank transfer or at the venue, so we’ll send it back by
 Card refunds usually reach your account within 5 to 10 working days.
 @endif
 @else
-@if ($order->deposit_percent !== null)
+@if ($order->takesDeposit())
 As set out when you booked, the deposit is non-refundable, so there is no refund.
 @else
-As set out when you booked, there is no refund for cancellations this close to the date.
+As set out when you booked, there is no refund for this cancellation.
 @endif
 @endif
 
+@if ($order->takesDeposit())
 Any balance you hadn't paid yet is no longer owed.
+@endif
 
 Ride Pakistan
 </x-mail::message>

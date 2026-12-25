@@ -57,22 +57,28 @@ class RideEventForm
                                     ->helperText('The filter chips on /events. Manage the list under Content → Event categories.'),
                                 TextInput::make('location_name')->label('Location')->maxLength(120)->placeholder('Yashwala Ranch, Islamabad')
                                     ->helperText('Shown in the key facts, emails and search results. Leave empty to use the venue.'),
+                                TextInput::make('hero_eyebrow')->label('Hero: small line above the title')->maxLength(60)->placeholder('Horsemanship Day'),
+                                TextInput::make('hero_heading')->label('Hero: big title')->maxLength(60)->placeholder('Ranch & Trail')
+                                    ->helperText('Leave empty to use the event title.'),
+                                TextInput::make('hero_intro')->label('Hero: one sentence')->maxLength(250)->columnSpanFull()
+                                    ->helperText('Under the big title, over the cover photo. Leave empty to use the short description.'),
                                 Textarea::make('summary')->label('Short description')->rows(2)->maxLength(300)->columnSpanFull()
                                     ->helperText('One or two sentences: what, where, when, for whom. Shown on cards and at the top of the page.'),
                                 MarkdownEditor::make('description')->label('Long description')->columnSpanFull()
                                     ->toolbarButtons([['bold', 'italic', 'link'], ['heading'], ['bulletList', 'orderedList'], ['undo', 'redo']]),
                                 Toggle::make('is_featured')->label('Featured')->helperText('Shown first, with a "Featured" tag.'),
+                                Toggle::make('show_group_size')->label('Show riders per day')->helperText('Adds "Only 7 riders per day" to the page, using the places set on the dates.'),
                             ]),
                         Tab::make('Payment and booking rules')
                             ->columns(2)
                             ->schema([
                                 Select::make('payment_mode')->label('Payment')->options(EventPaymentMode::class)->required()->default(EventPaymentMode::Full->value)->live(),
-                                TextInput::make('deposit_percent')->label('Deposit (%)')->integer()->minValue(1)->maxValue(99)->suffix('%')
+                                TextInput::make('deposit_percent')->label('Deposit (%)')->integer()->minValue(1)->maxValue(100)->suffix('%')
                                     ->visible(fn (Get $get): bool => self::isDeposit($get('payment_mode')))
                                     ->required(fn (Get $get): bool => self::isDeposit($get('payment_mode')))
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(fn (mixed $state, Set $set) => is_numeric($state) ? $set('non_refundable_percent', (int) $state) : null)
-                                    ->helperText('Charged at booking; it confirms the place. Deposits are non-refundable.'),
+                                    ->helperText('1 to 100. Charged at booking; it confirms the place. Deposits are non-refundable. 100 % is saved as "Full payment at booking": one charge, no balance.'),
                                 TextInput::make('non_refundable_percent')->label('Non-refundable share (%)')->integer()->minValue(0)->maxValue(100)->suffix('%')->required()->default(0)
                                     ->helperText('Kept when a customer cancels before the cutoff (usually the deposit). 0 = full refund before the cutoff. After the cutoff nothing is refunded; if we cancel, everything is.'),
                                 TextInput::make('cancellation_cutoff_days')->label('Cancellation cutoff (days before)')->integer()->minValue(0)->maxValue(365)->required()->default(7),
@@ -147,9 +153,43 @@ class RideEventForm
     {
         $list = fn (string $name, string $label): Repeater => ContentFields::list($name, $label);
 
+        $heading = fn (string $default): TextInput => TextInput::make('heading')->maxLength(100)->placeholder($default)
+            ->helperText('Leave empty to use this heading.');
+        $text = fn (string $label): MarkdownEditor => MarkdownEditor::make('text')->label($label)
+            ->toolbarButtons([['bold', 'italic', 'link'], ['bulletList'], ['undo', 'redo']]);
+
         return Builder::make('blocks')
-            ->label('Sections (shown in this order)')
+            ->label('Sections')
+            ->helperText('Shown in this order. What’s included, what to bring, what to wear, requirements and the location note are gathered under "The details", then the FAQ. Empty sections are hidden.')
             ->blocks([
+                Block::make('about')->label('What is this?')->icon('heroicon-o-book-open')
+                    ->schema([$heading('What is this?'), $text('Text')]),
+                Block::make('ride')->label('What will you ride?')->icon('heroicon-o-heart')
+                    ->schema([$heading('What will you ride?'), $text('Text')]),
+                Block::make('flow')->label('How the day flows (parts with photos)')->icon('heroicon-o-map')
+                    ->schema([
+                        $heading('How the morning flows'),
+                        Repeater::make('parts')
+                            ->schema([
+                                TextInput::make('label')->maxLength(40)->placeholder('Part one'),
+                                TextInput::make('title')->required()->maxLength(80)->placeholder('The Ranch'),
+                                ContentFields::image('image', 'Photo'),
+                                TextInput::make('alt')->label('Alt text')->maxLength(200)->requiredWith('image')
+                                    ->helperText('Describe the photo for people who cannot see it.'),
+                                Repeater::make('items')->label('Steps')
+                                    ->schema([
+                                        TextInput::make('title')->required()->maxLength(80),
+                                        Textarea::make('text')->required()->rows(2)->maxLength(400),
+                                    ])
+                                    ->reorderable()->defaultItems(1)->columnSpanFull(),
+                            ])
+                            ->columns(2)->reorderable()->collapsible()->defaultItems(1)->maxItems(6)
+                            ->itemLabel(fn (array $state): ?string => is_string($state['title'] ?? null) ? $state['title'] : null),
+                    ]),
+                Block::make('takeaways')->label('What you’ll walk away with')->icon('heroicon-o-trophy')
+                    ->schema([$heading('What you’ll walk away with'), $list('items', 'Points')]),
+                Block::make('audience')->label('Who it’s for')->icon('heroicon-o-user-group')
+                    ->schema([$heading('Who it’s for'), $text('Text')]),
                 Block::make('programme')->label('Programme (timeline)')->icon('heroicon-o-clock')
                     ->schema([
                         Repeater::make('items')->label('Steps')
@@ -163,7 +203,7 @@ class RideEventForm
                     ->schema([$list('included', 'Included'), $list('not_included', 'Not included')]),
                 Block::make('bring')->label('What to bring')->icon('heroicon-o-shopping-bag')
                     ->schema([$list('items', 'Items')]),
-                Block::make('dress_code')->label('Dress code')->icon('heroicon-o-sparkles')
+                Block::make('dress_code')->label('What to wear (dress code)')->icon('heroicon-o-sparkles')
                     ->schema([
                         TextInput::make('text')->label('In one line')->maxLength(200)->placeholder('No hat, no ride.'),
                         $list('items', 'Details'),

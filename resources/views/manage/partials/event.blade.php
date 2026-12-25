@@ -29,13 +29,15 @@
     </section>
 @endif
 
-@if ($event->order->deposit_percent !== null || $event->balanceStatus() !== null)
+@if ($order->takesDeposit() || $order->status === \App\Enums\OrderStatus::Paid || $event->balanceStatus() !== null)
     <section class="mt-8 flex flex-col gap-3 rounded-sm border border-line-strong bg-earth-2 p-5" aria-labelledby="payment-title">
         <h2 id="payment-title" class="font-semibold">Payment</h2>
         <dl class="flex flex-col gap-1 text-sm">
             <div class="flex justify-between gap-4"><dt class="text-sand-dim">Price</dt><dd>{{ Money::format($order->priceMinor(), $order->currency) }}</dd></div>
-            @if ($order->deposit_percent !== null)
+            @if ($order->takesDeposit())
                 <div class="flex justify-between gap-4"><dt class="text-sand-dim">Deposit paid ({{ $order->deposit_percent }}%, non-refundable)</dt><dd>{{ Money::format($order->amount_minor, $order->currency) }}</dd></div>
+            @elseif ($order->status === \App\Enums\OrderStatus::Paid)
+                <div class="flex justify-between gap-4"><dt class="text-sand-dim">Paid in full</dt><dd class="font-semibold">{{ Money::format($order->amount_minor, $order->currency) }}</dd></div>
             @endif
             @if ($event->balanceLine() !== '')
                 <div class="flex justify-between gap-4"><dt class="text-sand-dim">{{ $event->hasBalanceDue() ? 'Balance due' : 'Balance' }}</dt><dd class="font-semibold">{{ $event->balanceLine() }}</dd></div>

@@ -255,7 +255,7 @@ final class CreateStripeCheckout
 
         // A deposit event order (decided 2026-11-22): one line for the
         // non-refundable deposit; the balance is paid later.
-        if ($order->deposit_percent !== null) {
+        if ($order->takesDeposit()) {
             if ($order->amount_minor <= 0 || strtoupper($order->currency) !== 'PKR') {
                 throw new LogicException('Order '.$order->reference.' has nothing to charge by card.');
             }

@@ -385,3 +385,70 @@
         }
     }
 }
+
+/* Event pages (data-theme='ranch', tokens.css) ---------------------------
+   Outside the layers on purpose: these win over the weight and size
+   utilities inside shared components. */
+[data-theme='ranch'] {
+    background-color: var(--color-earth);
+    color: var(--color-sand);
+}
+
+[data-theme='ranch'] :is(h1, h2, h3, h4, .font-display) {
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+[data-theme='ranch'] h1 {
+    line-height: 1.05;
+}
+
+[data-theme='ranch'] .font-accent {
+    font-style: italic;
+}
+
+[data-theme='ranch'] .tick-list > li::before {
+    background-color: var(--color-gold);
+    border-radius: var(--radius-full);
+    width: 0.375rem;
+    height: 0.375rem;
+}
+
+[data-theme='ranch'] .faq-item > summary::after,
+[data-theme='ranch'] .step-list > li::before {
+    color: var(--color-gold);
+}
+
+/* A deeper gradient than the home hero: small text sits higher up here. */
+[data-theme='ranch'] .hero-scrim::after {
+    background: linear-gradient(
+        to top,
+        var(--color-earth) 0%,
+        color-mix(in srgb, var(--color-earth) 82%, transparent) 35%,
+        color-mix(in srgb, var(--color-earth) 55%, transparent) 60%,
+        color-mix(in srgb, var(--color-earth) 12%, transparent) 80%,
+        color-mix(in srgb, var(--color-earth) 55%, transparent) 100%
+    );
+}
+
+/* Keep the hero text clear of the booking bar, which has the same button. */
+@media (width < 64rem) {
+    [data-theme='ranch']:has(.bottom-bar) .hero-content {
+        padding-bottom: calc(var(--spacing-bottom-bar) + 2.5rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* Short gold rule above a section title. */
+.gold-rule::before {
+    content: '';
+    display: block;
+    width: 3.5rem;
+    height: 1px;
+    margin-bottom: 1.75rem;
+    background-color: var(--color-gold);
+}
+
+/* The event cover is a portrait photo: keep the faces in a wide crop. */
+.event-cover-focus {
+    object-position: 45% 44%;
+}

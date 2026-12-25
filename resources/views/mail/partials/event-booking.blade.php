@@ -12,15 +12,17 @@
 @endforeach
 
 @endif
-@if ($event->order->deposit_percent !== null)
+@if ($event->order->takesDeposit())
 **Deposit paid:** {{ \App\Support\Money::format($event->paidNowMinor(), $event->order->currency) }} (non-refundable)<br>
+@elseif ($event->order->status === \App\Enums\OrderStatus::Paid)
+**Paid in full:** {{ \App\Support\Money::format($event->paidNowMinor(), $event->order->currency) }}<br>
 @endif
 @if ($event->balanceLine() !== '')
 **{{ $event->balanceLine() }}**
 @endif
 
 @if ($event->dressCode() !== [])
-## Dress code
+## What to wear
 @foreach ($event->dressCode() as $line)
 - {{ $line }}
 @endforeach

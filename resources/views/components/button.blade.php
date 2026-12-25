@@ -1,7 +1,7 @@
 {{--
     <x-button href="/book">Book a session</x-button>
     <x-button variant="ghost" size="sm" type="submit">Send</x-button>
-    - variant: primary (sand) | ghost (outline) | dark (earth, for sand surfaces)
+    - variant: primary (sand) | ghost (outline) | gold (event pages) | dark (earth, for sand surfaces)
     - href renders a link; external adds target=_blank and a screen-reader note
 --}}
 @props([
@@ -16,6 +16,7 @@
     $variants = [
         'primary' => 'border-sand bg-sand text-earth hover:bg-transparent hover:text-sand',
         'ghost' => 'border-sand bg-transparent text-sand hover:bg-sand hover:text-earth',
+        'gold' => 'border-gold bg-gold text-earth hover:bg-transparent hover:text-gold',
         'dark' => 'border-earth bg-earth text-sand hover:bg-transparent hover:text-earth',
     ];
 

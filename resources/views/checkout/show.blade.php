@@ -79,12 +79,12 @@
                     </div>
                 @endif
                 <div class="border-t border-line pt-4 sm:col-span-2">
-                    @if ($order->deposit_percent !== null && $order->balance_minor > 0)
+                    @if ($order->takesDeposit())
                         <dt class="text-sm text-sand-dim">{{ $isUnpaid ? 'Deposit to pay now' : 'Deposit' }} ({{ $order->deposit_percent }}%, non-refundable)</dt>
                         <dd class="font-display text-display-md font-black"><x-money :minor="$order->amount_minor" :currency="$order->currency" /></dd>
                         <dd class="mt-1 text-sm text-sand-dim">Balance <x-money :minor="$order->balance_minor" :currency="$order->currency" />{{ $eventBooking ? ', '.$eventBooking->balanceDueText() : '' }}.</dd>
                     @else
-                        <dt class="text-sm text-sand-dim">{{ $order->discounts->isNotEmpty() ? 'To pay' : 'Total' }}</dt>
+                        <dt class="text-sm text-sand-dim">{{ $eventBooking && $order->status === \App\Enums\OrderStatus::Paid ? 'Paid in full' : ($order->discounts->isNotEmpty() ? 'To pay' : 'Total') }}</dt>
                         <dd class="font-display text-display-md font-black"><x-money :minor="$order->amount_minor" :currency="$order->currency" /></dd>
                     @endif
                 </div>

@@ -10,6 +10,7 @@
     'fromMinor',
     'bookHref',
     'unit' => 'per rider',
+    'variant' => 'primary',
     'label' => 'Book a session',
     'note' => null,
 ])
@@ -23,7 +24,7 @@
     @if (trim((string) $slot) !== '')
         <div class="flex flex-col gap-3 border-t border-line pt-5">{{ $slot }}</div>
     @endif
-    <x-button :href="$bookHref" class="w-full">{{ $label }}</x-button>
+    <x-button :href="$bookHref" :variant="$variant" class="w-full">{{ $label }}</x-button>
     @if ($note)
         <p class="text-xs text-sand-dim">{{ $note }}</p>
     @endif

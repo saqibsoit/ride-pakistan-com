@@ -93,7 +93,7 @@ it('lists upcoming events with category filters and hides past and draft ones', 
     $this->get('/events/'.$draft->slug)->assertNotFound();
 });
 
-it('shows the event page with the sticky box, dates, programme, dress code, rules and Event data', function (): void {
+it('shows the event page with the price box, dates, programme, what to wear, rules and Event data', function (): void {
     $event = epCamp();
     $sat = eventDate($event, days: 20, capacity: 10);
     $sun = eventDate($event, days: 21, capacity: 2);

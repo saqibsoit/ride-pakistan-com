@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Vouchers;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Enums\VoucherOrderStatus;
 use App\Exceptions\VoucherRejected;
 use App\Models\VoucherOrder;
@@ -35,6 +36,7 @@ final class HandleVoucherStripeEvent
         private readonly VoucherOrderStateMachine $orders,
         private readonly VoucherBalance $balance,
         private readonly StripeGateway $stripe,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /**
@@ -278,6 +280,8 @@ final class HandleVoucherStripeEvent
             ->event($event)
             ->withProperties([...$context, 'message' => $message])
             ->log($message);
+
+        $this->alertAdmins->voucherNeedsReview($order, $message);
     }
 
     private static function str(mixed $value): string

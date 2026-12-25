@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Payments;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Actions\Orders\OrderStateMachine;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentProvider;
@@ -24,7 +25,7 @@ use LogicException;
  */
 final class RecordRefund
 {
-    public function __construct(private readonly OrderStateMachine $orders) {}
+    public function __construct(private readonly OrderStateMachine $orders, private readonly AlertAdmins $alertAdmins) {}
 
     /**
      * @param  array<string, mixed>  $raw  trimmed provider payload
@@ -55,6 +56,8 @@ final class RecordRefund
 
             $this->orders->transition($order, $to, $actor, $reason, [...$context, 'refund_minor' => $amountMinor, 'refunded_total_minor' => $order->amount_refunded_minor]);
         }
+
+        $this->alertAdmins->refunded($payment, $order, $reason);
 
         return $payment;
     }

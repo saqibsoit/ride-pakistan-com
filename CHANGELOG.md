@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Admin emails for every payment and booking (2026-12-26)
+- **Every admin** is emailed about each paid booking (card, approved bank transfer, gift voucher or credit), event balance, gift voucher sold, session booked with package credits or by an admin, cancellation, move and refund, and when an order needs attention (wrong amount, failed refund, refund request). Each shows the customer, WhatsApp number, date, people, amount and a link. "Transfer to verify" still arrives when a customer uploads a bank transfer.
+
 ### Editable event page texts (2026-12-26)
 - **Event pages:** the generated "It costs ... Every Saturday and Sunday ..." sentences under "The details" are gone. Price, dates and place are still listed right below.
 - **Admin:** a new "Page texts" tab on each event edits the text under "The details", the date lines, and every heading, label and button. Programme and FAQ headings are in the Content tab. Empty fields use the default wording.

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Events;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Enums\BalanceMethod;
 use App\Enums\BalanceStatus;
 use App\Enums\PaymentPurpose;
@@ -28,7 +29,7 @@ use InvalidArgumentException;
  */
 final class MarkBalancePaid
 {
-    public function __construct(private readonly Notifier $notifier) {}
+    public function __construct(private readonly Notifier $notifier, private readonly AlertAdmins $alertAdmins) {}
 
     /**
      * @throws AuthorizationException
@@ -89,6 +90,7 @@ final class MarkBalancePaid
 
         $order = $result->order()->with('user')->firstOrFail();
         $this->notifier->send($order->user, new EventBalancePaid($order, $result), Notifier::key(EventBalancePaid::type(), $order, $order->user));
+        $this->alertAdmins->balancePaid($order, $result);
 
         $balance->setRawAttributes($result->getAttributes(), true);
 

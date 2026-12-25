@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Booking;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Actions\Waitlist\OfferWaitlistSeats;
 use App\Enums\BookingStatus;
 use App\Enums\SettingKey;
@@ -40,6 +41,7 @@ final class RescheduleBooking
         private readonly Notifier $notifier,
         private readonly OfferWaitlistSeats $waitlist,
         private readonly PackageWeeklyLimit $weeklyLimit,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /**
@@ -182,6 +184,7 @@ final class RescheduleBooking
 
             $notice = new BookingMoved($moved, $fromSlot);
             $this->notifier->send($booking->user, $notice, $notice->dedupeKey());
+            $this->alertAdmins->moved($moved, $fromSlot, $actor);
 
             // The seats left behind go to that slot's waitlist straight away (milestone 10d).
             $this->waitlist->handle($fromSlot->id, $actor);

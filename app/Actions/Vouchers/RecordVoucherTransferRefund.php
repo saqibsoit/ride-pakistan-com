@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Vouchers;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Actions\Payments\BankRefund;
 use App\Enums\PaymentMethod;
 use App\Enums\VoucherOrderStatus;
@@ -31,6 +32,7 @@ final class RecordVoucherTransferRefund
     public function __construct(
         private readonly VoucherBalance $balance,
         private readonly VoucherOrderStateMachine $orders,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /** What can still be refunded: the unspent balance, capped by the money not yet refunded. */
@@ -94,6 +96,8 @@ final class RecordVoucherTransferRefund
                     'reason' => $reason,
                 ])
                 ->log('Voucher purchase '.$locked->reference.' refunded by bank transfer');
+
+            $this->alertAdmins->voucherRefunded($locked, $amountMinor, $reference, $reason);
 
             $order->setRawAttributes($locked->refresh()->getAttributes(), true);
 

@@ -12,6 +12,7 @@ use App\Enums\SlotStatus;
 use App\Models\Concerns\LogsContentActivity;
 use App\Observers\PublicContentObserver;
 use App\Support\Events\EventMoney;
+use App\Support\Events\EventPageTexts;
 use Carbon\CarbonImmutable;
 use Database\Factories\RideEventFactory;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -35,7 +36,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * programme {items: [{time, activity}]}, included {included: [], not_included: []},
  * bring {items: []}, dress_code {text, items: []}, requirements {level, age, fitness},
  * faq {items: [{question, answer}]}, location {text}, photos {images: [{image, alt}]},
- * and the story sections, each with an optional {heading}: about {text},
+ * programme and faq also take an optional {heading}, as do the story sections: about {text},
  * ride {text}, flow {parts: [{label, title, image, alt, items: [{title, text}]}]},
  * takeaways {items: []}, audience {text}.
  *
@@ -58,6 +59,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property list<array{image: string, alt: string}>|null $gallery
  * @property string|null $video_url
  * @property list<array<string, mixed>>|null $blocks
+ * @property array<string, string>|null $page_texts reworded page texts, by EventPageTexts key
  * @property list<array<string, mixed>>|null $questions
  * @property EventPaymentMode $payment_mode
  * @property int|null $deposit_percent
@@ -108,6 +110,7 @@ class RideEvent extends Model
         'gallery',
         'video_url',
         'blocks',
+        'page_texts',
         'questions',
         'payment_mode',
         'deposit_percent',
@@ -151,6 +154,8 @@ class RideEvent extends Model
                 $value = $event->getAttribute($attribute);
                 $event->setAttribute($attribute, is_array($value) && $value !== [] ? array_values($value) : null);
             }
+
+            $event->page_texts = EventPageTexts::clean($event->page_texts);
 
             // A 100 % advance is full payment: one way to store it, so nothing
             // downstream ever sees a deposit with no balance.
@@ -323,6 +328,14 @@ class RideEvent extends Model
             : $occurrence->starts_at;
     }
 
+    /** A page text: the admin's wording, else the default (EventPageTexts). */
+    public function pageText(string $key): string
+    {
+        $text = trim((string) ($this->page_texts[$key] ?? ''));
+
+        return $text !== '' ? $text : EventPageTexts::DEFAULTS[$key];
+    }
+
     /**
      * Content blocks of one type, in admin order.
      *
@@ -393,6 +406,7 @@ class RideEvent extends Model
             'balance_due' => BalanceDue::class,
             'gallery' => 'array',
             'blocks' => 'array',
+            'page_texts' => 'array',
             'questions' => 'array',
             'deposit_percent' => 'integer',
             'non_refundable_percent' => 'integer',

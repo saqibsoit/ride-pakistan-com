@@ -9,6 +9,7 @@ use App\Enums\EventPaymentMode;
 use App\Enums\EventQuestionScope;
 use App\Enums\EventQuestionType;
 use App\Filament\Support\ContentFields;
+use App\Support\Events\EventPageTexts;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\DateTimePicker;
@@ -20,6 +21,7 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
@@ -63,7 +65,7 @@ class RideEventForm
                                 TextInput::make('hero_intro')->label('Hero: one sentence')->maxLength(250)->columnSpanFull()
                                     ->helperText('Under the big title, over the cover photo. Leave empty to use the short description.'),
                                 Textarea::make('summary')->label('Short description')->rows(2)->maxLength(300)->columnSpanFull()
-                                    ->helperText('One or two sentences: what, where, when, for whom. Shown on cards and at the top of the page.'),
+                                    ->helperText('One or two sentences: what, where, when, for whom. Shown on cards, and in the hero when it has no sentence of its own. The text under "The details" is in the Page texts tab.'),
                                 MarkdownEditor::make('description')->label('Long description')->columnSpanFull()
                                     ->toolbarButtons([['bold', 'italic', 'link'], ['heading'], ['bulletList', 'orderedList'], ['undo', 'redo']]),
                                 Toggle::make('is_featured')->label('Featured')->helperText('Shown first, with a "Featured" tag.'),
@@ -99,6 +101,8 @@ class RideEventForm
                             ]),
                         Tab::make('Content')
                             ->schema([self::blocks()]),
+                        Tab::make('Page texts')
+                            ->schema(self::pageTexts()),
                         Tab::make('Questions')
                             ->schema([
                                 Repeater::make('questions')
@@ -148,6 +152,73 @@ class RideEventForm
             ]);
     }
 
+    /**
+     * The page's headings, labels, buttons and lines (EventPageTexts). The
+     * placeholder is what the page shows while a field is empty.
+     *
+     * @return list<Section>
+     */
+    private static function pageTexts(): array
+    {
+        $input = fn (string $key, string $label, int $max, ?string $placeholder = null): TextInput => TextInput::make('page_texts.'.$key)
+            ->label($label)->maxLength($max)->placeholder($placeholder ?? EventPageTexts::DEFAULTS[$key]);
+
+        return [
+            Section::make('Lines')
+                ->description('Leave a date line empty and it follows the dates by itself. Text you type here stays the same when the dates change.')
+                ->columns(2)
+                ->schema([
+                    Textarea::make('page_texts.details_intro')->label('Text under "The details"')->rows(3)->maxLength(600)->columnSpanFull()
+                        ->helperText('Leave empty to show no text there.'),
+                    $input('hero_line', 'Hero: dates line', 150, 'From the dates'),
+                    $input('when_text', 'When', 150, 'From the dates'),
+                    $input('group_size_text', 'Group size', 100, 'From the places on the dates')
+                        ->helperText('Shown when "Show riders per day" is on.'),
+                    $input('closing_heading', 'Bottom of the page: heading', 60, 'Same as the hero title'),
+                    $input('closing_line', 'Bottom of the page: line', 150, 'Same as the hero dates line'),
+                    $input('closing_questions', 'Bottom of the page: before the contact links', 60),
+                ]),
+            Section::make('Headings')
+                ->description('Leave empty to use the grey text. Headings of the story sections, programme and FAQ are in the Content tab.')
+                ->columns(2)->collapsible()
+                ->schema([
+                    $input('details_heading', 'Details', 60),
+                    $input('dates_heading', 'Dates', 60),
+                    $input('terms_heading', 'Payment and cancellations', 60),
+                    $input('map_heading', 'Map', 60),
+                    $input('description_heading', 'Long description', 60),
+                    $input('gallery_heading', 'Gallery', 60),
+                    $input('more_heading', 'Other events', 60),
+                ]),
+            Section::make('Labels under "The details"')
+                ->columns(3)->collapsible()
+                ->schema([
+                    $input('where_label', 'Where', 40),
+                    $input('when_label', 'When', 40),
+                    $input('price_label', 'Price', 40),
+                    $input('group_size_label', 'Group size', 40),
+                    $input('included_label', 'Included', 40),
+                    $input('not_included_label', 'Not included', 40),
+                    $input('wear_label', 'What to wear', 40),
+                    $input('bring_label', 'What to bring', 40),
+                    $input('level_label', 'Level', 40),
+                    $input('age_label', 'Age', 40),
+                    $input('fitness_label', 'Fitness', 40),
+                    $input('location_label', 'Getting there', 40),
+                ]),
+            Section::make('Buttons and links')
+                ->columns(3)->collapsible()
+                ->schema([
+                    $input('reserve_button', 'Main booking button', 24),
+                    $input('book_date_button', 'Button on each date', 24),
+                    $input('see_dates_button', 'Button when booking is closed', 24),
+                    $input('video_button', 'Video button', 24),
+                    $input('map_link', 'Link to the map', 40),
+                    $input('dates_link', 'Link to the dates', 40),
+                ]),
+        ];
+    }
+
     /** Optional, sortable content blocks; the format RideEvent::$blocks documents. */
     private static function blocks(): Builder
     {
@@ -192,6 +263,7 @@ class RideEventForm
                     ->schema([$heading('Who it’s for'), $text('Text')]),
                 Block::make('programme')->label('Programme (timeline)')->icon('heroicon-o-clock')
                     ->schema([
+                        $heading('The programme'),
                         Repeater::make('items')->label('Steps')
                             ->schema([
                                 TextInput::make('time')->required()->maxLength(20)->placeholder('10:00'),
@@ -216,6 +288,7 @@ class RideEventForm
                     ])->columns(3),
                 Block::make('faq')->label('FAQ')->icon('heroicon-o-question-mark-circle')
                     ->schema([
+                        $heading('Questions'),
                         Repeater::make('items')->label('Questions')
                             ->schema([
                                 TextInput::make('question')->required()->maxLength(200),

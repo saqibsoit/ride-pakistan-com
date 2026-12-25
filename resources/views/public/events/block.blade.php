@@ -72,7 +72,7 @@
         @php($items = $rows($data['items'] ?? [], 'activity'))
         @if ($items !== [])
             <section class="wrap max-w-narrow" aria-labelledby="{{ $id }}">
-                <h2 id="{{ $id }}" class="gold-rule mb-8 text-display-lg">The programme</h2>
+                <h2 id="{{ $id }}" class="gold-rule mb-8 text-display-lg">{{ $heading('The programme') }}</h2>
                 <x-step-list>
                     @foreach ($items as $step)
                         <x-step :title="(string) ($step['time'] ?? '')">{{ $step['activity'] }}</x-step>
@@ -86,7 +86,7 @@
         @php($items = $rows($data['items'] ?? [], 'question', 'answer'))
         @if ($items !== [])
             <section class="wrap max-w-narrow" aria-labelledby="{{ $id }}">
-                <h2 id="{{ $id }}" class="gold-rule mb-8 text-display-lg">Questions</h2>
+                <h2 id="{{ $id }}" class="gold-rule mb-8 text-display-lg">{{ $heading('Questions') }}</h2>
                 @foreach ($items as $q)
                     <x-faq-item :question="$q['question']" group="event-faq">{{ $q['answer'] }}</x-faq-item>
                 @endforeach

@@ -7,7 +7,7 @@
     `google_maps` entry in config/csp.php. Renders nothing without a map link.
 --}}
 {{-- venue: another name for the same place (event pages use the event's location). --}}
-@props(['level' => 2, 'id' => 'where-title', 'venue' => null])
+@props(['level' => 2, 'id' => 'where-title', 'venue' => null, 'heading' => 'Where we ride.'])
 
 @php
     $facts = app(\App\Support\BusinessFacts::class);
@@ -20,7 +20,7 @@
 @if ($mapUrl !== null)
 <div {{ $attributes->class('venue-map flex flex-col gap-5') }} @if ($embedUrl !== null) x-data="mapEmbed" @endif>
     <div class="flex flex-col gap-2">
-        <{{ $tag }} id="{{ $id }}" class="text-display-sm">Where we ride.</{{ $tag }}>
+        <{{ $tag }} id="{{ $id }}" class="text-display-sm">{{ $heading }}</{{ $tag }}>
         <p class="flex items-center gap-2 text-sand-dim">
             <x-glyph name="pin" class="size-4 shrink-0" />
             {{ $venue }}

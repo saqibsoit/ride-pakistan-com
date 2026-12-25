@@ -170,6 +170,10 @@ class RideEventForm
                 ->schema([
                     Textarea::make('page_texts.details_intro')->label('Text under "The details"')->rows(3)->maxLength(600)->columnSpanFull()
                         ->helperText('Leave empty to show no text there.'),
+                    $input('price_unit', 'After the price', 40)
+                        ->helperText('For example "per person, per day" when each date is its own one-day event.'),
+                    $input('price_note', 'Note about the price', 200, 'Each date is a separate one-day event.')
+                        ->helperText('Shown with the price, above the dates and on the booking page. Leave empty to show nothing.'),
                     $input('hero_line', 'Hero: dates line', 150, 'From the dates'),
                     $input('when_text', 'When', 150, 'From the dates'),
                     $input('group_size_text', 'Group size', 100, 'From the places on the dates')

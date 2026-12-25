@@ -8,7 +8,7 @@ namespace App\Support\Events;
  * The event page's headings, labels, buttons and lines that admins can
  * reword per event (RideEvent::$page_texts, decided 2026-12-26). An empty
  * text falls back to the default here. Texts with an empty default are
- * either left out of the page (`details_intro`) or worked out from the
+ * either left out of the page (`details_intro`, `price_note`) or worked out from the
  * event's dates and title (the other ones).
  */
 final class EventPageTexts
@@ -20,6 +20,8 @@ final class EventPageTexts
         'when_text' => '',
         'group_size_text' => '',
         'details_intro' => '',
+        'price_unit' => 'per person',
+        'price_note' => '',
         'closing_line' => '',
         'closing_questions' => 'Questions?',
         // Headings

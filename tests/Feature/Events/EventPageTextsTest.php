@@ -96,3 +96,31 @@ it('escapes page texts', function (): void {
 
     $this->get('/events/texts')->assertOk()->assertDontSee('<script>bad()', false)->assertDontSee('<b>Go</b>', false);
 });
+
+it('says the price is per day wherever it shows, once set', function (): void {
+    $event = eptEvent();
+    $note = 'Each date is a separate one-day event. The price covers the one day you choose.';
+    $this->get('/events/texts')->assertOk()->assertSee('per person')->assertDontSee('per person, per day')->assertDontSee($note);
+
+    $event->update(['slug' => 'horsemanship', 'page_texts' => ['when_label' => 'Dates']]);
+    (require database_path('migrations/2026_12_26_110000_say_horsemanship_price_is_per_day.php'))->up();
+
+    expect($event->refresh()->page_texts)->toEqual(['when_label' => 'Dates', 'price_unit' => 'per person, per day', 'price_note' => $note]);
+
+    $page = (string) $this->get('/events/horsemanship')->assertOk()->getContent();
+    expect(substr_count($page, $note))->toBe(2)
+        ->and(substr_count($page, 'per person, per day'))->toBeGreaterThanOrEqual(3);
+
+    $this->get('/events/horsemanship/book')->assertOk()->assertSee($note);
+
+    foreach (['/', '/events', '/experiences', '/llms.txt'] as $path) {
+        $this->get($path)->assertOk()->assertSee('per person, per day');
+    }
+});
+
+it('keeps price texts an admin already wrote', function (): void {
+    $event = RideEvent::factory()->create(['slug' => 'horsemanship', 'page_texts' => ['price_unit' => 'each']]);
+    (require database_path('migrations/2026_12_26_110000_say_horsemanship_price_is_per_day.php'))->up();
+
+    expect($event->refresh()->pageText('price_unit'))->toBe('each');
+});

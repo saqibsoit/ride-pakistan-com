@@ -10,8 +10,8 @@ use Illuminate\Support\Collection;
 
 /**
  * An event's dates to come in a few words (decided 2026-12-25), worked out
- * from the dates themselves so the page never contradicts them: "Every
- * Saturday and Sunday, 2 – 31 January 2027", "10:00 AM – 1:15 PM" and
+ * from the dates themselves so the page never contradicts them: "Any
+ * Saturday or Sunday, 2 – 31 January 2027", "10:00 AM – 1:15 PM" and
  * "Only 7 riders per day". Pakistan time.
  */
 final class EventSchedule
@@ -85,10 +85,10 @@ final class EventSchedule
         return count($hours) === 1 ? reset($hours) : '';
     }
 
-    /** The key facts: "Every Saturday and Sunday, 2 – 31 January 2027, 10:00 AM – 1:15 PM". */
+    /** The key facts: "Any Saturday or Sunday, 2 – 31 January 2027, 10:00 AM – 1:15 PM". */
     public function sentence(): string
     {
-        return implode(', ', array_filter([$this->isEveryWeekend() ? 'Every Saturday and Sunday' : '', $this->range(), $this->hours()]));
+        return implode(', ', array_filter([$this->isEveryWeekend() ? 'Any Saturday or Sunday' : '', $this->range(), $this->hours()]));
     }
 
     /**
@@ -99,7 +99,7 @@ final class EventSchedule
     public function heroParts(bool $withGroupSize): array
     {
         return array_values(array_filter([
-            $this->isEveryWeekend() ? 'Weekends' : '',
+            $this->isEveryWeekend() ? 'Any Saturday or Sunday' : '',
             $this->range(),
             $this->hours(),
             $withGroupSize && $this->capacity > 0 ? 'Only '.$this->riders().' per day' : '',

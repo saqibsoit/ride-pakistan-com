@@ -96,7 +96,7 @@
                 </div>
                 <div class="border-b border-line py-6">
                     <dt class="text-xs font-semibold uppercase tracking-label text-gold">{{ $t('price_label') }}</dt>
-                    <dd class="mt-2">{{ $event->tiers->count() > 1 ? 'From ' : '' }}<x-money :minor="$event->fromPriceMinor()" /> per person</dd>
+                    <dd class="mt-2">{{ $event->tiers->count() > 1 ? 'From ' : '' }}<x-money :minor="$event->fromPriceMinor()" /> {{ $t('price_unit') }}@if ($t('price_note') !== '')<br><span class="text-sand-dim">{{ $t('price_note') }}</span>@endif</dd>
                 </div>
                 @if ($groupSize !== '')
                     <div class="border-b border-line py-6">
@@ -125,6 +125,9 @@
             <div class="flex min-w-0 flex-col gap-16 lg:col-span-2">
                 <section aria-labelledby="dates-title" id="dates">
                     <h2 id="dates-title" class="gold-rule mb-8 text-display-lg">{{ $t('dates_heading') }}</h2>
+                    @if ($t('price_note') !== '')
+                        <p class="mb-6 text-sand-dim">{{ $t('price_note') }}</p>
+                    @endif
                     @if ($availability->dates->isEmpty())
                         <p class="text-sand-dim">There are no dates to come. <a href="{{ route('events.index') }}" class="underline underline-offset-4">See other events</a>.</p>
                     @else
@@ -175,7 +178,7 @@
                 @endif
             </div>
 
-            <x-booking.price-box :from-minor="$event->fromPriceMinor()" unit="per person" variant="gold" :book-href="$canBook ? $bookUrl : '#dates'" :label="$soldOut ? 'Fully booked' : $t('reserve_button')" :note="$event->takesDeposit() ? Money::format((int) $deposit).' deposit to book, non-refundable.' : null">
+            <x-booking.price-box :from-minor="$event->fromPriceMinor()" :unit="$t('price_unit')" variant="gold" :book-href="$canBook ? $bookUrl : '#dates'" :label="$soldOut ? 'Fully booked' : $t('reserve_button')" :note="$event->takesDeposit() ? Money::format((int) $deposit).' deposit to book, non-refundable.' : null">
                 @if ($event->takesDeposit())
                     <p class="text-sm font-semibold">{{ Money::format((int) $deposit) }} deposit</p>
                 @endif
@@ -223,7 +226,7 @@
                         <li class="flex">
                             <x-experience-card class="w-full" :title="$other->title" :href="route('events.show', $other)" :book-href="EventController::bookUrl($other)"
                                 :image="$other->cover_image ?? 'camp.jpg'" :image-alt="(string) $other->cover_image_alt" :category="$other->category?->name"
-                                :description="$other->summary" :price-minor="$other->fromPriceMinor()" price-unit="per person" :featured="$other->is_featured" />
+                                :description="$other->summary" :price-minor="$other->fromPriceMinor()" :price-unit="$other->pageText('price_unit')" :featured="$other->is_featured" />
                         </li>
                     @endforeach
                 </ul>
@@ -232,6 +235,6 @@
     @endif
 
     @if ($canBook)
-        <x-booking.bottom-bar :from-minor="$event->fromPriceMinor()" unit="per person" variant="gold" :book-href="$bookUrl" :label="$t('reserve_button')" />
+        <x-booking.bottom-bar :from-minor="$event->fromPriceMinor()" :unit="$t('price_unit')" variant="gold" :book-href="$bookUrl" :label="$t('reserve_button')" />
     @endif
 </x-layouts.app>

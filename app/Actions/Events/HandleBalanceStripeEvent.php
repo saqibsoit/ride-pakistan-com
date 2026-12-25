@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Events;
 
-use App\Actions\Orders\NotifyAdminsOfPayment;
+use App\Actions\Notifications\AlertAdmins;
 use App\Actions\Payments\FlagOrderForReview;
 use App\Enums\BalanceMethod;
 use App\Enums\BalanceStatus;
@@ -34,7 +34,7 @@ final class HandleBalanceStripeEvent
     public function __construct(
         private readonly FlagOrderForReview $flag,
         private readonly Notifier $notifier,
-        private readonly NotifyAdminsOfPayment $notifyAdmins,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /**
@@ -108,7 +108,7 @@ final class HandleBalanceStripeEvent
             ->log('Balance paid online for order '.$order->reference);
 
         $this->notifier->send($order->user, new EventBalancePaid($order, $balance), Notifier::key(EventBalancePaid::type(), $order, $order->user));
-        $this->notifyAdmins->handle($order, $balance);
+        $this->alertAdmins->balancePaid($order, $balance);
     }
 
     /**

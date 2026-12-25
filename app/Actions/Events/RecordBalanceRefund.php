@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Events;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Enums\BalanceStatus;
 use App\Enums\PaymentProvider;
 use App\Enums\PaymentPurpose;
@@ -28,7 +29,7 @@ final class RecordBalanceRefund
             return;
         }
 
-        Payment::query()->create([
+        $payment = Payment::query()->create([
             'order_id' => $order->id,
             'purpose' => PaymentPurpose::Balance,
             'provider' => $provider,
@@ -53,5 +54,7 @@ final class RecordBalanceRefund
             ->event('balance_refunded')
             ->withProperties(['amount_minor' => $amountMinor, 'provider' => $provider->value, 'reason' => $reason])
             ->log('Balance refund of '.$amountMinor.' recorded for order '.$order->reference);
+
+        app(AlertAdmins::class)->refunded($payment, $order, $reason);
     }
 }

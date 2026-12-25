@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Events;
 
 use App\Actions\Booking\CancelBooking;
+use App\Actions\Notifications\AlertAdmins;
 use App\Enums\BalanceStatus;
 use App\Enums\BookingStatus;
 use App\Enums\OrderStatus;
@@ -40,6 +41,7 @@ final class CancelEventBooking
         private readonly CancelBooking $cancel,
         private readonly RefundEventMoney $money,
         private readonly Notifier $notifier,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /**
@@ -137,6 +139,7 @@ final class CancelEventBooking
 
         $order->refresh();
         $this->notifier->send($order->user, new EventBookingCancelled($order, $result['refund'], $result['manual'] > 0, false), Notifier::key(EventBookingCancelled::type(), $order, $order->user));
+        $this->alertAdmins->eventCancelled($order, $actor, $result['refund'], $result['manual'] > 0);
 
         return $result;
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Booking;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Actions\Waitlist\ClaimWaitlistPlace;
 use App\Enums\SettingKey;
 use App\Exceptions\BookingRejected;
@@ -36,6 +37,7 @@ final class BookWithCredit
         private readonly Notifier $notifier,
         private readonly ClaimWaitlistPlace $waitlist,
         private readonly PackageWeeklyLimit $weeklyLimit,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /**
@@ -112,6 +114,7 @@ final class BookWithCredit
 
         // Tickets, map pin and calendar file (milestone 10d); queued after commit.
         $this->notifier->send($user, new BookingConfirmed($bookings), Notifier::key(BookingConfirmed::type(), $bookings->first(), $user));
+        $this->alertAdmins->booked($bookings);
 
         return $bookings;
     }

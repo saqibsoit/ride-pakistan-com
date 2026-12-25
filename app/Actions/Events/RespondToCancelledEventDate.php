@@ -6,6 +6,7 @@ namespace App\Actions\Events;
 
 use App\Actions\Booking\CancelBooking;
 use App\Actions\Booking\RescheduleBooking;
+use App\Actions\Notifications\AlertAdmins;
 use App\Actions\Payments\FlagOrderForReview;
 use App\Enums\BalanceStatus;
 use App\Enums\BookingStatus;
@@ -40,6 +41,7 @@ final class RespondToCancelledEventDate
         private readonly RefundEventMoney $money,
         private readonly FlagOrderForReview $flag,
         private readonly Notifier $notifier,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /** The order is waiting for this choice. */
@@ -111,6 +113,7 @@ final class RespondToCancelledEventDate
 
         $order->refresh();
         $this->notifier->send($order->user, new EventBookingCancelled($order, $result['refund'], $result['manual'] > 0, true), Notifier::key(EventBookingCancelled::type(), $order, $order->user));
+        $this->alertAdmins->eventCancelled($order, $actor, $result['refund'], $result['manual'] > 0);
 
         return $result;
     }

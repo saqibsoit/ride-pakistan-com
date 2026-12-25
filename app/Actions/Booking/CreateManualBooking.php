@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Booking;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Exceptions\BookingRejected;
 use App\Models\Booking;
 use App\Models\CreditPack;
@@ -27,6 +28,7 @@ final class CreateManualBooking
         private readonly BookWithCredit $bookWithCredit,
         private readonly GenerateTicketCode $tickets,
         private readonly Notifier $notifier,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /**
@@ -78,6 +80,7 @@ final class CreateManualBooking
         });
 
         $this->notifier->send($customer, new BookingConfirmed(new Collection([$booking])), Notifier::key(BookingConfirmed::type(), $booking, $customer));
+        $this->alertAdmins->booked(new Collection([$booking]));
 
         return $booking;
     }

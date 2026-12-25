@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Booking;
 
+use App\Actions\Notifications\AlertAdmins;
 use App\Actions\Waitlist\OfferWaitlistSeats;
 use App\Enums\BookingStatus;
 use App\Enums\CreditPackStatus;
@@ -38,6 +39,7 @@ final class CancelBooking
         private readonly CancellationCutoff $cutoff,
         private readonly Notifier $notifier,
         private readonly OfferWaitlistSeats $waitlist,
+        private readonly AlertAdmins $alertAdmins,
     ) {}
 
     /**
@@ -116,6 +118,7 @@ final class CancelBooking
         // cancellations send one email for the whole order instead.
         if (! $forEvent) {
             $this->notifier->send($booking->user, new BookingCancelled($booking, $returned), Notifier::key(BookingCancelled::type(), $booking, $booking->user));
+            $this->alertAdmins->cancelled($booking, $actor, $returned);
         }
 
         // The freed seat goes to the waitlist straight away (milestone 10d).

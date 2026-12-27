@@ -16,7 +16,7 @@
 
 <aside aria-label="Price and booking" {{ $attributes->class('bottom-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-earth/95 pt-3 backdrop-blur-md lg:hidden') }}>
     <div class="wrap flex items-center justify-between gap-4">
-        <p class="flex max-w-3/5 flex-col leading-tight min-[375px]:shrink-0">
+        <p class="flex max-w-3/5 flex-col leading-tight xs:shrink-0">
             @if ($wasMinor !== null)
                 <span class="text-xs font-semibold text-gold">{{ $promotionLabel }}</span>
             @else

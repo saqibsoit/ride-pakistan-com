@@ -15,6 +15,9 @@
  */
 
 @theme {
+    /* Breakpoint: 375px, a normal phone (below it: the smallest phones). */
+    --breakpoint-xs: 23.4375rem;
+
     /* Colours ------------------------------------------------------------ */
     --color-*: initial;
     --color-earth: #1f140b;

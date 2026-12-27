@@ -15,8 +15,8 @@ it('describes the schedule from rules', function (): void {
 
     expect($facts->daysText())->toBe('Saturday and Sunday')
         ->and($facts->daysShort())->toBe('Sat & Sun')
-        ->and($facts->timeRanges())->toBe(['8–10 am', '3–5 pm'])
-        ->and($facts->scheduleText())->toBe('every Saturday and Sunday, 8–10 am or 3–5 pm')
+        ->and($facts->timeRanges())->toBe(['10 am–12 pm', '1–3 pm'])
+        ->and($facts->scheduleText())->toBe('every Saturday and Sunday, 10 am–12 pm or 1–3 pm')
         ->and($facts->sessionLength())->toBe('2 hours')
         ->and($facts->sessionLengthAdjective())->toBe('2-hour')
         ->and($facts->fromPriceMinor())->toBe(1_000_000);
@@ -24,15 +24,15 @@ it('describes the schedule from rules', function (): void {
 
 it('says every day and Daily when rules cover all seven days', function (): void {
     foreach ([CarbonInterface::MONDAY, CarbonInterface::TUESDAY, CarbonInterface::WEDNESDAY, CarbonInterface::THURSDAY, CarbonInterface::FRIDAY] as $day) {
-        ScheduleRule::factory()->create(['day_of_week' => $day, 'start_time' => '08:00', 'end_time' => '10:00']);
-        ScheduleRule::factory()->create(['day_of_week' => $day, 'start_time' => '15:00', 'end_time' => '17:00']);
+        ScheduleRule::factory()->create(['day_of_week' => $day, 'start_time' => '10:00', 'end_time' => '12:00']);
+        ScheduleRule::factory()->create(['day_of_week' => $day, 'start_time' => '13:00', 'end_time' => '15:00']);
     }
 
     $facts = app(BusinessFacts::class);
 
     expect($facts->everyDay())->toBeTrue()
         ->and($facts->daysShort())->toBe('Daily')
-        ->and($facts->scheduleText())->toBe('every day, 8–10 am or 3–5 pm');
+        ->and($facts->scheduleText())->toBe('every day, 10 am–12 pm or 1–3 pm');
 });
 
 it('ignores inactive and expired rules', function (): void {
@@ -56,5 +56,5 @@ it('fills answer tokens from live data and leaves unknown ones alone', function 
         '{price:single-session} | {per_session:16-class-package} | {validity:8-class-package} | {schedule} | {location} | {trainer} | {cutoff} | {price:nope}',
     );
 
-    expect($text)->toBe('PKR 10,000 | PKR 6,250 | 6 weeks | every Saturday and Sunday, 8–10 am or 3–5 pm | Islamabad | Omar Saleem | 48 | {price:nope}');
+    expect($text)->toBe('PKR 10,000 | PKR 6,250 | 6 weeks | every Saturday and Sunday, 10 am–12 pm or 1–3 pm | Islamabad | Omar Saleem | 48 | {price:nope}');
 });

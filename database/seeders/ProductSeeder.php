@@ -33,6 +33,10 @@ class ProductSeeder extends Seeder
             'Untacking, massage and stretch to finish',
         ];
 
+        // Decided 2026-12-27: packages start in the arena.
+        $packageIncluded = $included;
+        $packageIncluded[2] = 'Riding lessons in the arena, then out on the trail once your trainer is confident you’re ready';
+
         $products = [
             [
                 'slug' => 'single-session',
@@ -114,7 +118,7 @@ class ProductSeeder extends Seeder
                 'is_active' => true,
                 'duration_minutes' => 120,
                 'what_to_bring' => $bring,
-                'whats_included' => $included,
+                'whats_included' => $product['type'] === ProductType::Package ? $packageIncluded : $included,
             ]);
         }
     }

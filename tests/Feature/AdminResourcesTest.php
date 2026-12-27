@@ -98,7 +98,7 @@ describe('as an admin', function (): void {
     it('shows the week with seat counts', function (): void {
         Livewire::test(SlotCalendar::class)
             ->assertSee('Sat 7 Nov')
-            ->assertSee('08:00–10:00')
+            ->assertSee('10:00–12:00')
             ->assertSee('0 booked · 0 held · 6 free of 6')
             ->call('nextWeek')
             ->assertSee('Sat 14 Nov')
@@ -202,7 +202,7 @@ describe('as an admin', function (): void {
 
         expect(Slot::query()->count())->toBe($count);
     })->with([
-        'rule slot already there' => ['2026-11-07', '08:00'],
+        'rule slot already there' => ['2026-11-07', '10:00'],
         'earlier today' => ['2026-11-02', '08:00'],
     ]);
 

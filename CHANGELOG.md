@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Lesson times and package riding (2026-12-27)
+- Single, private and package sessions run **10:00–12:00 and 13:00–15:00** every day (were 08:00–10:00 and 15:00–17:00). `ChangeLessonTimes` moves the schedule rules and replaces the empty slots; booked slots keep their time.
+- Class packages say that riding starts in the arena, and goes out on the trail once the trainer is confident the rider is ready.
+
 ### Helmets optional but recommended (2026-12-27)
 - A riding helmet is **optional, but recommended**, everywhere it is mentioned: session pages, FAQ, emails, Horsemanship Day, the terms (§5) and the refund policy (§1). Coming without one is no longer a no-show.
 - Sale prices fit better on event cards and in the booking bar on phones.

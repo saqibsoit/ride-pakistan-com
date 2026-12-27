@@ -40,7 +40,7 @@ it('clears the cache when content, schedule or settings change', function (): vo
     $this->get('/faq')->assertSee('Can I bring my dog?');
 
     $this->get('/schedule')->assertDontSee('6:00 pm');
-    ScheduleRule::query()->where('start_time', '15:00:00')->get()->each->update(['end_time' => '18:00:00']);
+    ScheduleRule::query()->where('start_time', '13:00:00')->get()->each->update(['end_time' => '18:00:00']);
     $this->get('/schedule')->assertSee('6:00 pm');
 
     $this->get('/')->assertSee('hello@ridepakistan.co');

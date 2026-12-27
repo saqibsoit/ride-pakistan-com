@@ -54,6 +54,7 @@ it('shows no generated price and date sentence, and hides the details text when 
 
 it('saves every page text from the admin and shows it on the page', function (): void {
     $event = eptEvent();
+    $event->tiers()->update(['promotion_price_minor' => 100]); // its label shows during a promotion
     $this->actingAs(User::factory()->admin()->withMfa()->create());
     $texts = [];
 

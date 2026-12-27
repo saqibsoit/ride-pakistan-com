@@ -256,3 +256,10 @@ it('makes no unconfirmed safety or policy claims (docs/OPEN-QUESTIONS.md)', func
         expect($html)->not->toContain($claim);
     }
 })->with(['/', '/experiences', '/sessions/single-session', '/sessions/private-session', '/sessions/8-class-package', '/sessions/16-class-package', '/schedule', '/prices', '/faq', '/contact', '/expeditions', '/book', '/llms.txt']);
+
+it('shows the trainer photo in the home page trainer section', function (): void {
+    $this->get('/')->assertOk()
+        ->assertSeeInOrder(['id="trainer"', 'omar.jpg', 'Omar Saleem in a cowboy hat', 'Meet Omar Saleem.'], false);
+
+    expect(public_path('images/omar.jpg'))->toBeFile();
+});

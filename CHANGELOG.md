@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Trainer photo on the home page (2026-12-28)
+- The "Meet Omar Saleem" section shows a photo of the trainer with two horses.
+
 ### Lesson times and package riding (2026-12-27)
 - Single, private and package sessions run **10:00–12:00 and 13:00–15:00** every day (were 08:00–10:00 and 15:00–17:00). `ChangeLessonTimes` moves the schedule rules and replaces the empty slots; booked slots keep their time.
 - Class packages say that riding starts in the arena, and goes out on the trail once the trainer is confident the rider is ready.

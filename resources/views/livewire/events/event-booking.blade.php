@@ -58,6 +58,9 @@
                 <li wire:key="tier-{{ $tier->id }}" class="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-line bg-earth-2 p-5">
                     <p class="flex flex-col">
                         <span class="font-semibold">{{ $tier->name }}</span>
+                        @if ($tier->wasPriceMinor() !== null)
+                            <span class="text-sm font-semibold">{{ $event->promotionLabel() }}</span>
+                        @endif
                         <span class="text-sm text-sand-dim"><x-was-price :minor="$tier->wasPriceMinor()" /> <x-money :minor="$tier->currentPriceMinor()" /> {{ $event->pageText('price_unit') }}</span>
                     </p>
                     <div class="flex items-center gap-2">

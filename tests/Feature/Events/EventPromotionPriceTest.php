@@ -39,7 +39,7 @@ it('crosses out the normal price wherever the price shows', function (): void {
     eppEvent();
 
     foreach (['/', '/events', '/experiences', '/events/horsemanship', '/events/horsemanship/book'] as $path) {
-        $this->get($path)->assertOk()->assertSeeInOrder(['<s', 'Normal price: ', 'PKR 15,000', '</s>', 'PKR 10,000'], false);
+        $this->get($path)->assertOk()->assertSee('Promotion price')->assertSeeInOrder(['<s', 'Normal price: ', 'PKR 15,000', '</s>', 'PKR 10,000'], false);
     }
 
     $this->get('/events/horsemanship')->assertSee('Promotion price')->assertDontSee('Promotion price until');
@@ -164,6 +164,9 @@ it('puts Horsemanship Day on promotion and makes the helmet optional, keeping ad
         ->and($blocks[0]['data']['text'])->toBe('You don’t need any equipment. A riding helmet is optional. Enjoy.')
         ->and($blocks[1]['data']['not_included'])->toBe(['Transport', 'Riding helmet (optional & please bring your own)'])
         ->and($blocks[2]['data']['items'])->toBe(['Riding helmet (optional)', 'Water bottle']);
+
+    expect($event->promotionLabel())->toBe('New Year Sale until 10 January')
+        ->and($event->promotion_ends_at?->setTimezone('Asia/Karachi')->toDateTimeString())->toBe('2027-01-11 00:00:00');
 
     $event->tiers()->update(['price_minor' => 1_200_000, 'promotion_price_minor' => null]);
     eppMigrate();

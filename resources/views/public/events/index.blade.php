@@ -42,6 +42,7 @@
                             :description="$event->summary"
                             :price-minor="$event->fromPriceMinor()"
                             :was-minor="$event->fromWasPriceMinor()"
+                            :promotion-label="$event->promotionLabel()"
                             :price-unit="$event->pageText('price_unit')"
                             :featured="$event->is_featured"
                             :duration="$first ? $first->localStartsAt()->format('D j M').($item->dates->count() > 1 ? ' + '.($item->dates->count() - 1).' more' : '') : null"

@@ -6,8 +6,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Horsemanship Day (decided 2026-12-27): PKR 10,000 on promotion instead of
- * PKR 15,000, and the riding helmet is optional. Only touches the known
+ * Horsemanship Day (decided 2026-12-27): "New Year Sale", PKR 10,000 instead
+ * of PKR 15,000 until the end of 10 January 2027 (Pakistan time), and the riding helmet is optional. Only touches the known
  * price and the known sentences; anything an admin wrote stays. Orders keep
  * the price they were booked at.
  */
@@ -17,19 +17,31 @@ return new class extends Migration
 
     private const PROMOTION = 1_000_000;
 
+    /** 11 January 2027, 00:00 in Pakistan. */
+    private const ENDS_AT_UTC = '2027-01-10 19:00:00';
+
     public function up(): void
     {
-        $event = DB::table('ride_events')->where('slug', 'horsemanship')->first(['id', 'blocks']);
+        $event = DB::table('ride_events')->where('slug', 'horsemanship')->first(['id', 'blocks', 'page_texts']);
 
         if ($event === null) {
             return;
         }
 
-        DB::table('ride_event_tiers')
+        $onPromotion = DB::table('ride_event_tiers')
             ->where('ride_event_id', $event->id)
             ->whereNull('promotion_price_minor')
             ->whereIn('price_minor', [self::NORMAL, self::PROMOTION])
             ->update(['price_minor' => self::NORMAL, 'promotion_price_minor' => self::PROMOTION]);
+
+        if ($onPromotion > 0) {
+            $texts = json_decode((string) $event->page_texts, true);
+
+            DB::table('ride_events')->where('id', $event->id)->update([
+                'promotion_ends_at' => self::ENDS_AT_UTC,
+                'page_texts' => json_encode(['promotion_label' => 'New Year Sale', ...(is_array($texts) ? $texts : [])], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
+            ]);
+        }
 
         $blocks = json_decode((string) $event->blocks, true);
 

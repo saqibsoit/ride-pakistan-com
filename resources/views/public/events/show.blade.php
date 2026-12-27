@@ -96,7 +96,7 @@
                 </div>
                 <div class="border-b border-line py-6">
                     <dt class="text-xs font-semibold uppercase tracking-label text-gold">{{ $t('price_label') }}</dt>
-                    <dd class="mt-2">{{ $event->tiers->count() > 1 ? 'From ' : '' }}<x-was-price :minor="$event->fromWasPriceMinor()" class="text-sand-dim" /> <x-money :minor="$event->fromPriceMinor()" /> {{ $t('price_unit') }}@if ($t('price_note') !== '')<br><span class="text-sand-dim">{{ $t('price_note') }}</span>@endif</dd>
+                    <dd class="mt-2">@if ($event->fromWasPriceMinor() !== null)<span class="font-semibold">{{ $event->promotionLabel() }}</span><br>@endif{{ $event->tiers->count() > 1 ? 'From ' : '' }}<x-was-price :minor="$event->fromWasPriceMinor()" class="text-sand-dim" /> <x-money :minor="$event->fromPriceMinor()" /> {{ $t('price_unit') }}@if ($t('price_note') !== '')<br><span class="text-sand-dim">{{ $t('price_note') }}</span>@endif</dd>
                 </div>
                 @if ($groupSize !== '')
                     <div class="border-b border-line py-6">
@@ -226,7 +226,7 @@
                         <li class="flex">
                             <x-experience-card class="w-full" :title="$other->title" :href="route('events.show', $other)" :book-href="EventController::bookUrl($other)"
                                 :image="$other->cover_image ?? 'camp.jpg'" :image-alt="(string) $other->cover_image_alt" :category="$other->category?->name"
-                                :description="$other->summary" :price-minor="$other->fromPriceMinor()" :was-minor="$other->fromWasPriceMinor()" :price-unit="$other->pageText('price_unit')" :featured="$other->is_featured" />
+                                :description="$other->summary" :price-minor="$other->fromPriceMinor()" :was-minor="$other->fromWasPriceMinor()" :promotion-label="$other->promotionLabel()" :price-unit="$other->pageText('price_unit')" :featured="$other->is_featured" />
                         </li>
                     @endforeach
                 </ul>

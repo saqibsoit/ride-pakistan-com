@@ -15,6 +15,7 @@
     'description' => null,
     'priceMinor' => null,
     'wasMinor' => null,
+    'promotionLabel' => null,
     'priceUnit' => 'per rider',
     'featured' => false,
     'duration' => null,
@@ -54,6 +55,9 @@
             <p class="text-xs font-semibold uppercase tracking-label text-sand-dim">{{ $category }}</p>
         @endif
         <{{ $tag }} class="text-display-sm">{{ $title }}</{{ $tag }}>
+        @if ($wasMinor !== null && $promotionLabel)
+            <p class="text-sm font-semibold">{{ $promotionLabel }}</p>
+        @endif
         @if ($description)
             <p class="line-clamp-2 text-sand-dim">{{ $description }}</p>
         @endif

@@ -91,7 +91,7 @@
                         :book-href="EventController::bookUrl($item->event)"
                         :image="$item->event->cover_image ?? 'camp.jpg'" :image-alt="(string) $item->event->cover_image_alt"
                         :category="$item->event->category?->name" :description="$item->event->summary"
-                        :price-minor="$item->event->fromPriceMinor()" :was-minor="$item->event->fromWasPriceMinor()" :price-unit="$item->event->pageText('price_unit')" :featured="$item->event->is_featured"
+                        :price-minor="$item->event->fromPriceMinor()" :was-minor="$item->event->fromWasPriceMinor()" :promotion-label="$item->event->promotionLabel()" :price-unit="$item->event->pageText('price_unit')" :featured="$item->event->is_featured"
                         :duration="$first ? $first->localStartsAt()->format('D j M').($item->dates->count() > 1 ? ' + '.($item->dates->count() - 1).' more' : '') : null"
                         :status="$item->badge()" />
                 </li>

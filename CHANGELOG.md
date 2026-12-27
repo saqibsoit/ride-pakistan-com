@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Event promotion price (2026-12-27)
+- **Event promotions:** a promotion price per event price, with a label and an optional start and end (Promotion tab and Prices, on the event). It starts and ends by itself; the normal price is shown crossed out. Checkout, deposits and search data use the price paid; bookings already made keep theirs.
+- **Horsemanship Day:** "New Year Sale", PKR 10,000 instead of PKR 15,000 for bookings made until the end of 10 January 2027, and the riding helmet is optional.
+
 ### Event price is per day (2026-12-26)
 - **Horsemanship Day** says "per person, per day" wherever its price appears, and that each date is a separate one-day event (with the price, above the dates and on the booking page). Both texts are editable per event in "Page texts".
 - Weekend events say "Any Saturday or Sunday" instead of "Weekends" and "Every Saturday and Sunday".

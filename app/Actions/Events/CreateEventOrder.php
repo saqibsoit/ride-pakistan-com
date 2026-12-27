@@ -223,7 +223,7 @@ final class CreateEventOrder
             $clean[] = [
                 'tier_id' => $tier->id,
                 'name' => $name,
-                'price_minor' => $tier->price_minor,
+                'price_minor' => $tier->currentPriceMinor(),
                 'answers' => EventAnswers::clean($questions, (array) ($attendee['answers'] ?? []), $name),
             ];
         }

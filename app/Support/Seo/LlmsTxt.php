@@ -60,6 +60,7 @@ final class LlmsTxt
                 $dates = $event->upcomingOccurrences()->map(fn ($d) => $d->dateRangeLabel())->implode('; ');
 
                 return '- ['.$event->title.']('.route('events.show', $event).'): from '.Money::format($event->fromPriceMinor()).' '.$event->pageText('price_unit')
+                    .($event->fromWasPriceMinor() !== null ? ' (promotion, normally '.Money::format($event->fromWasPriceMinor()).')' : '')
                     .($event->takesDeposit() ? ' ('.$event->deposit_percent.'% non-refundable deposit to book)' : '')
                     .'. '.($dates !== '' ? 'Dates (Asia/Karachi): '.$dates.'. ' : '').$event->summary;
             })->implode("\n");

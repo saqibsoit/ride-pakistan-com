@@ -99,6 +99,18 @@ class RideEventForm
                                     ->placeholder('I’ll wear a cowboy hat and western wear, and bring my own riding helmet.')
                                     ->helperText('Optional. When set, customers must tick it to book; it is repeated in their emails.'),
                             ]),
+                        Tab::make('Promotion')
+                            ->icon('heroicon-o-receipt-percent')
+                            ->columns(2)
+                            ->schema([
+                                DateTimePicker::make('promotion_starts_at')->label('Promotion starts (Pakistan time)')->seconds(false)->timezone((string) config('app.display_timezone'))
+                                    ->helperText('Leave empty to start straight away.'),
+                                DateTimePicker::make('promotion_ends_at')->label('Promotion ends (Pakistan time)')->seconds(false)->timezone((string) config('app.display_timezone'))
+                                    ->after('promotion_starts_at')
+                                    ->helperText('The normal price comes back by itself. Leave empty to run until you remove the promotion price.'),
+                                TextInput::make('page_texts.promotion_label')->label('Label')->maxLength(40)->placeholder('Promotion price')->columnSpanFull()
+                                    ->helperText('Shown over the price while the promotion runs, with the last day when there is an end. The promotion price itself is under "Prices", below this form. Bookings already made keep their price.'),
+                            ]),
                         Tab::make('Content')
                             ->schema([self::blocks()]),
                         Tab::make('Page texts')

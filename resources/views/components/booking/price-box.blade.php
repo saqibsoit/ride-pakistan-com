@@ -8,6 +8,8 @@
 --}}
 @props([
     'fromMinor',
+    'wasMinor' => null,
+    'promotionLabel' => null,
     'bookHref',
     'unit' => 'per rider',
     'variant' => 'primary',
@@ -17,7 +19,12 @@
 
 <aside aria-label="Price and booking" {{ $attributes->class('sticky top-28 hidden flex-col gap-5 rounded-sm border border-line bg-earth-2 p-7 lg:flex') }}>
     <p class="flex flex-col">
-        <span class="text-sm text-sand-dim">From</span>
+        @if ($wasMinor !== null)
+                <span class="text-sm font-semibold text-gold">{{ $promotionLabel }}</span>
+                <x-was-price :minor="$wasMinor" class="text-sm text-sand-dim" />
+            @else
+                <span class="text-sm text-sand-dim">From</span>
+            @endif
         <x-money :minor="$fromMinor" class="font-display text-display-lg font-black leading-none" />
         @if ($unit)<span class="text-sm text-sand-dim">{{ $unit }}</span>@endif
     </p>

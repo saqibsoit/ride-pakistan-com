@@ -20,6 +20,9 @@ Schedule::command('model:prune', ['--model' => [LoginCode::class]])->dailyAt('04
 // Card seat holds that ran out (PLAN §3.1). Cheap when there is nothing to do.
 Schedule::command('holds:release')->everyMinute()->withoutOverlapping();
 
+// Cached pages when an event promotion starts or ends (decided 2026-12-27).
+Schedule::command('events:refresh-promotions')->everyMinute()->withoutOverlapping();
+
 // Private session requests nobody answered in time (prompt 15B). Unpaid
 // approved requests lapse through holds:release above.
 Schedule::command('private-requests:expire')->everyMinute()->withoutOverlapping();

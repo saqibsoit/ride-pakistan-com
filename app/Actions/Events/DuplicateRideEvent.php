@@ -27,6 +27,9 @@ final class DuplicateRideEvent
             $copy->slug = $this->freeSlug($source->slug);
             $copy->is_featured = false;
             $copy->booking_opens_at = null;
+            // A promotion belongs to the original: the copy starts at the normal price.
+            $copy->promotion_starts_at = null;
+            $copy->promotion_ends_at = null;
             $copy->save();
 
             foreach ($source->tiers as $tier) {

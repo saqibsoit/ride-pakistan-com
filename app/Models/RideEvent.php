@@ -70,6 +70,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $min_per_booking
  * @property int|null $max_per_booking
  * @property CarbonImmutable|null $booking_opens_at
+ * @property CarbonImmutable|null $promotion_starts_at
+ * @property CarbonImmutable|null $promotion_ends_at
  * @property int $booking_closes_hours
  * @property bool $waitlist_enabled
  * @property string|null $acknowledgement_text
@@ -122,6 +124,8 @@ class RideEvent extends Model
         'max_per_booking',
         'booking_opens_at',
         'booking_closes_hours',
+        'promotion_starts_at',
+        'promotion_ends_at',
         'waitlist_enabled',
         'acknowledgement_text',
         'is_featured',
@@ -187,7 +191,7 @@ class RideEvent extends Model
      */
     public function tiers(): HasMany
     {
-        return $this->hasMany(RideEventTier::class)->orderBy('sort')->orderBy('id');
+        return $this->hasMany(RideEventTier::class)->chaperone('event')->orderBy('sort')->orderBy('id');
     }
 
     /**
@@ -277,10 +281,31 @@ class RideEvent extends Model
         return $this->depositPercent() !== null;
     }
 
-    /** The lowest tier price (the "From PKR X" box). */
+    /** Inside the promotion's dates (Pakistan time in the form; empty = open-ended). Prices are per tier. */
+    public function isPromotionRunning(): bool
+    {
+        return ($this->promotion_starts_at === null || ! $this->promotion_starts_at->isFuture())
+            && ($this->promotion_ends_at === null || $this->promotion_ends_at->isFuture());
+    }
+
+    /** The lowest price a person pays now (the "From PKR X" box). */
     public function fromPriceMinor(): int
     {
-        return (int) ($this->tiers->min('price_minor') ?? 0);
+        return (int) ($this->tiers->min(fn (RideEventTier $tier): int => $tier->currentPriceMinor()) ?? 0);
+    }
+
+    /** The normal price of that lowest tier while it is on promotion, else null. */
+    public function fromWasPriceMinor(): ?int
+    {
+        return $this->tiers->sortBy(fn (RideEventTier $tier): int => $tier->currentPriceMinor())->first()?->wasPriceMinor();
+    }
+
+    /** "Promotion price", with its last day when it ends: "Promotion price until 10 January". */
+    public function promotionLabel(): string
+    {
+        $end = $this->promotion_ends_at?->subSecond()->setTimezone(Slot::displayTimezone())->format('j F');
+
+        return $this->pageText('promotion_label').($end !== null ? ' until '.$end : '');
     }
 
     /** The deposit on one person at the lowest price, for "PKR X deposit". */
@@ -416,6 +441,8 @@ class RideEvent extends Model
             'max_per_booking' => 'integer',
             'booking_opens_at' => 'immutable_datetime',
             'booking_closes_hours' => 'integer',
+            'promotion_starts_at' => 'immutable_datetime',
+            'promotion_ends_at' => 'immutable_datetime',
             'waitlist_enabled' => 'boolean',
             'show_group_size' => 'boolean',
             'is_featured' => 'boolean',

@@ -191,7 +191,7 @@ final class EventBooking extends Component
         $subtotal = 0;
 
         foreach ($this->people as $person) {
-            $subtotal += (int) ($tiers->get($person['tier_id'])->price_minor ?? 0);
+            $subtotal += (int) $tiers->get($person['tier_id'])?->currentPriceMinor();
         }
 
         $split = EventMoney::split($subtotal, $event->depositPercent());

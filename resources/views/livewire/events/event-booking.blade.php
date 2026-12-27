@@ -58,7 +58,10 @@
                 <li wire:key="tier-{{ $tier->id }}" class="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-line bg-earth-2 p-5">
                     <p class="flex flex-col">
                         <span class="font-semibold">{{ $tier->name }}</span>
-                        <span class="text-sm text-sand-dim"><x-money :minor="$tier->price_minor" /> {{ $event->pageText('price_unit') }}</span>
+                        @if ($tier->wasPriceMinor() !== null)
+                            <span class="text-sm font-semibold">{{ $event->promotionLabel() }}</span>
+                        @endif
+                        <span class="text-sm text-sand-dim"><x-was-price :minor="$tier->wasPriceMinor()" /> <x-money :minor="$tier->currentPriceMinor()" /> {{ $event->pageText('price_unit') }}</span>
                     </p>
                     <div class="flex items-center gap-2">
                         <button type="button" wire:click="remove({{ $tier->id }})" @disabled($q === 0) class="inline-flex size-11 items-center justify-center rounded-sm border border-line-strong text-lede hover:border-sand disabled:opacity-60" aria-label="One {{ $tier->name }} fewer">−</button>

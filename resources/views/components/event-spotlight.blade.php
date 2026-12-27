@@ -61,7 +61,11 @@
 
             @if ($from !== null)
                 <p>
-                    <span class="font-display text-display-xs font-extrabold">From {{ Money::format($from) }}</span>
+                    @if ($event->fromWasPriceMinor() !== null)
+                        <span class="block text-sm font-semibold">{{ $event->promotionLabel() }}</span>
+                        <x-was-price :minor="$event->fromWasPriceMinor()" class="text-sand-dim" />
+                    @endif
+                    <span class="font-display text-display-xs font-extrabold">{{ $event->fromWasPriceMinor() === null ? 'From ' : '' }}{{ Money::format($from) }}</span>
                     <span class="text-sand-dim">{{ $event->pageText('price_unit') }}</span>
                     @if ($event->takesDeposit() && $deposit !== null)
                         <span class="block text-sm text-sand-dim">{{ Money::format($deposit) }} non-refundable deposit to book.</span>
@@ -87,7 +91,7 @@
                         :book-href="EventController::bookUrl($item->event)"
                         :image="$item->event->cover_image ?? 'camp.jpg'" :image-alt="(string) $item->event->cover_image_alt"
                         :category="$item->event->category?->name" :description="$item->event->summary"
-                        :price-minor="$item->event->fromPriceMinor()" :price-unit="$item->event->pageText('price_unit')" :featured="$item->event->is_featured"
+                        :price-minor="$item->event->fromPriceMinor()" :was-minor="$item->event->fromWasPriceMinor()" :promotion-label="$item->event->promotionLabel()" :price-unit="$item->event->pageText('price_unit')" :featured="$item->event->is_featured"
                         :duration="$first ? $first->localStartsAt()->format('D j M').($item->dates->count() > 1 ? ' + '.($item->dates->count() - 1).' more' : '') : null"
                         :status="$item->badge()" />
                 </li>

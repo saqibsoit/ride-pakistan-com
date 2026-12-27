@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\SettingKey;
 use App\Models\Page;
 use App\Models\RideEvent;
 use App\Support\LegalPages;
@@ -19,8 +20,7 @@ const HR_REFUND_OLD = '- **No helmet:** riders must bring their own riding helme
 
 function hrMigrate(): void
 {
-    (require database_path('migrations/2026_12_27_120000_recommend_helmets_everywhere.php'))->up();
-    app(Settings::class)->flush();
+    (require database_path('migrations/2026_12_27_130000_recommend_helmets_everywhere.php'))->up();
 }
 
 function hrPage(string $slug, string $rule): void
@@ -57,6 +57,18 @@ it('rewords the published pages and settings to match the legal files, once', fu
     $refund = json_decode((string) DB::table('settings')->where('key', 'policies.refund')->value('value'), true);
     expect($refund)->toContain('Last updated: 27 December 2026')->toContain('optional, but we recommend')->not->toContain('no-show')
         ->and(json_decode((string) DB::table('settings')->where('key', 'policies.helmet_notice')->value('value'), true))->toBe(HR_NEW);
+});
+
+it('shows the new policy on the prices page at once, even with the settings cached', function (): void {
+    hrSetting('policies.refund', "Last updated: 1 November 2026\n\n".HR_REFUND_OLD);
+    app(Settings::class)->flush();
+    expect(app(Settings::class)->string(SettingKey::RefundPolicy))->toContain('No helmet');
+
+    hrMigrate();
+    app()->forgetInstance(Settings::class);
+
+    expect(app(Settings::class)->string(SettingKey::RefundPolicy))->toContain('optional, but we recommend')->not->toContain('No helmet');
+    $this->get('/prices')->assertOk()->assertSee('a riding helmet is optional, but we recommend')->assertDontSee('No helmet');
 });
 
 it('keeps texts an admin rewrote', function (): void {

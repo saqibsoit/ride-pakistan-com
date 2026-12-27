@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Support\Settings;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -47,6 +48,8 @@ return new class extends Migration
             : $text);
         // Empty hid the notice; the owner wants the recommendation shown.
         $this->setting('policies.helmet_notice', fn (string $text): string => in_array(trim($text), ['', self::NOTICE_OLD], true) ? self::NOTICE_NEW : $text);
+        // Written straight to the table: without this /prices keeps the old policy.
+        app(Settings::class)->flush();
 
         $event = DB::table('ride_events')->where('slug', 'horsemanship')->first(['id', 'blocks']);
         $blocks = $event === null ? null : json_decode((string) $event->blocks, true);

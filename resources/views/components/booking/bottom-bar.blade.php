@@ -19,13 +19,15 @@
         <p class="flex flex-col leading-tight">
             @if ($wasMinor !== null)
                 <span class="text-xs font-semibold text-gold">{{ $promotionLabel }}</span>
-                <x-was-price :minor="$wasMinor" class="text-xs text-sand-dim" />
             @else
                 <span class="text-xs text-sand-dim">From</span>
             @endif
-            <x-money :minor="$fromMinor" class="font-display text-display-xs font-black" />
+            <span class="flex flex-wrap items-baseline gap-x-2">
+                <x-money :minor="$fromMinor" class="font-display text-display-xs font-black" />
+                <x-was-price :minor="$wasMinor" class="text-xs text-sand-dim" />
+            </span>
             @if ($unit)<span class="text-xs text-sand-dim">{{ $unit }}</span>@endif
         </p>
-        <x-button :href="$bookHref" :variant="$variant">{{ $label }}</x-button>
+        <x-button :href="$bookHref" :variant="$variant" class="shrink-0">{{ $label }}</x-button>
     </div>
 </aside>

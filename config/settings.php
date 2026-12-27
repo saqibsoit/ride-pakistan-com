@@ -78,8 +78,8 @@ return [
             'Your confirmation email has your tickets and directions to the ranch.',
         ],
         'policies.refund' => '',
-        // Decided 2026-11-10 (prompt 14): riders bring their own helmet.
-        'policies.helmet_notice' => 'Please bring your own riding helmet. Riders without a helmet can’t ride.',
+        // Decided 2026-12-27: optional but recommended (was compulsory, 2026-11-10).
+        'policies.helmet_notice' => 'A riding helmet is optional, but we recommend wearing one. Please bring your own.',
 
         // Bank transfer (shown only on the checkout transfer page, milestone 7)
         'bank.account_name' => env('BANK_ACCOUNT_NAME', ''),

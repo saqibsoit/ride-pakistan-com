@@ -44,8 +44,10 @@
             <x-badge :variant="$status === 'Fully booked' ? 'neutral' : 'selling-fast'" class="absolute top-4 right-4">{{ $status }}</x-badge>
         @endif
         @if ($priceMinor !== null)
-            <x-badge variant="price" class="absolute bottom-4 left-4">
-                @if ($wasMinor !== null)<x-was-price :minor="$wasMinor" />&nbsp;@endif<x-money :minor="$priceMinor" class="font-bold" />@if ($priceUnit)&nbsp;{{ $priceUnit }}@endif
+            <x-badge variant="price" class="absolute right-4 bottom-4 left-4 w-fit flex-wrap gap-y-0">
+                <x-was-price :minor="$wasMinor" class="text-sand-dim" />
+                <x-money :minor="$priceMinor" class="font-bold whitespace-nowrap" />
+                @if ($priceUnit)<span class="whitespace-nowrap">{{ $priceUnit }}</span>@endif
             </x-badge>
         @endif
     </div>

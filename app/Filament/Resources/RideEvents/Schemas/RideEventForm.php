@@ -96,7 +96,7 @@ class RideEventForm
                                 TextInput::make('booking_closes_hours')->label('Bookings close (hours before the start)')->integer()->minValue(0)->maxValue(2000)->required()->default(24),
                                 Toggle::make('waitlist_enabled')->label('Waitlist when full')->helperText('Signed-in customers can join a full date and get an offer when places free up.'),
                                 TextInput::make('acknowledgement_text')->label('Required checkbox at booking')->maxLength(300)->columnSpanFull()
-                                    ->placeholder('I’ll wear a cowboy hat and western wear, and bring my own riding helmet.')
+                                    ->placeholder('I’ll wear a cowboy hat and western wear.')
                                     ->helperText('Optional. When set, customers must tick it to book; it is repeated in their emails.'),
                             ]),
                         Tab::make('Promotion')

@@ -85,7 +85,11 @@
                     <x-step title="Bring him in">Lead your horse in from the paddock and learn how to read his mood.</x-step>
                     <x-step title="Groom">Brush him down and check his hooves. This is where the bond starts.</x-step>
                     <x-step title="Tack up">Fit the saddle and bridle yourself, with your trainer checking every buckle.</x-step>
-                    <x-step title="Ride">Mostly trail riding in the open; arena work on request.</x-step>
+                    @if ($product->type === \App\Enums\ProductType::Package)
+                        <x-step title="Ride">Your classes begin in the arena, where balance, trust and quiet hands come first. Once your trainer is confident you’re ready, you’ll ride out on the trail together.</x-step>
+                    @else
+                        <x-step title="Ride">Mostly trail riding in the open; arena work on request.</x-step>
+                    @endif
                     <x-step title="Cool down">Untack, then massage and stretch your horse.</x-step>
                 </x-step-list>
             </section>

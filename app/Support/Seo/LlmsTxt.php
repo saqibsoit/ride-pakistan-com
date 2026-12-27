@@ -35,7 +35,7 @@ final class LlmsTxt
         $out[] = '> '.$name.' runs horse riding sessions in '.$location.', Pakistan, '
             .$this->facts->scheduleText().', with trainer '.$trainer.'. No experience needed. '
             .'Each '.$this->facts->sessionLengthAdjective().' session covers bringing the horse in from the paddock, grooming, tacking up, '
-            .'a guided ride (mostly trail, arena work on request), untacking, massage and stretch.';
+            .'a guided ride (mostly trail, arena work on request; class packages start in the arena until the trainer is confident the rider is ready for the trail), untacking, massage and stretch.';
 
         $out[] = '## Key facts';
         $out[] = implode("\n", [

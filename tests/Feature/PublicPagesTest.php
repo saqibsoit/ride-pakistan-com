@@ -91,7 +91,7 @@ it('lists every indexable public page in the sitemap', function (): void {
 });
 
 it('opens key pages with a factual answer built from live data', function (): void {
-    $this->get('/')->assertSeeInOrder(['Islamabad', 'every Saturday and Sunday, 8–10 am or 3–5 pm', 'Omar Saleem', 'PKR 10,000 per rider']);
+    $this->get('/')->assertSeeInOrder(['Islamabad', 'every Saturday and Sunday, 10 am–12 pm or 1–3 pm', 'Omar Saleem', 'PKR 10,000 per rider']);
     $this->get('/prices')->assertSee('start at PKR 10,000 per rider');
     $this->get('/sessions/8-class-package')->assertSee('PKR 60,000 for 8 sessions (PKR 7,500 per session), valid 6 weeks from confirmation');
 });
@@ -134,8 +134,8 @@ it('publishes opening hours from schedule rules and no street address', function
         ->and($location['address'])->toBe(['@type' => 'PostalAddress', 'addressLocality' => 'Islamabad', 'addressCountry' => 'PK'])
         ->and($location['openingHoursSpecification'])->toHaveCount(2)
         ->and($location['openingHoursSpecification'][0]['dayOfWeek'])->toBe(['https://schema.org/Saturday', 'https://schema.org/Sunday'])
-        ->and($location['openingHoursSpecification'][0]['opens'])->toBe('08:00')
-        ->and($location['openingHoursSpecification'][0]['closes'])->toBe('10:00');
+        ->and($location['openingHoursSpecification'][0]['opens'])->toBe('10:00')
+        ->and($location['openingHoursSpecification'][0]['closes'])->toBe('12:00');
 });
 
 it('builds FAQPage data with tokens filled in', function (): void {
@@ -219,8 +219,8 @@ it('shows the next 3 days and the week calendar from live slots', function (): v
     $this->get('/schedule')
         ->assertOk()
         ->assertSee('This week')
-        ->assertSee('8:00 am – 10:00 am')
-        ->assertSee('3:00 pm – 5:00 pm');
+        ->assertSee('10:00 am – 12:00 pm')
+        ->assertSee('1:00 pm – 3:00 pm');
 });
 
 it('pages through a bounded range of schedule weeks', function (): void {

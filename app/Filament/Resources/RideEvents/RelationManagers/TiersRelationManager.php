@@ -41,6 +41,12 @@ class TiersRelationManager extends RelationManager
                 TextInput::make('price_minor')->label('Price per person (PKR)')->required()->integer()->minValue(0)->maxValue(10_000_000)
                     ->formatStateUsing(fn (mixed $state): ?int => is_numeric($state) ? intdiv((int) $state, 100) : null)
                     ->dehydrateStateUsing(fn (mixed $state): int => (int) $state * 100),
+                TextInput::make('promotion_price_minor')->label('Promotion price (PKR, optional)')->integer()->minValue(1)
+                    ->lt('price_minor')
+                    ->validationMessages(['lt' => 'The promotion price must be lower than the price per person.'])
+                    ->formatStateUsing(fn (mixed $state): ?int => is_numeric($state) ? intdiv((int) $state, 100) : null)
+                    ->dehydrateStateUsing(fn (mixed $state): ?int => is_numeric($state) ? (int) $state * 100 : null)
+                    ->helperText('Customers pay this instead, with the normal price crossed out, during the dates in the "Promotion" tab above. Empty = no promotion.'),
                 TextInput::make('seats_per_occurrence')->label('Places per date (optional)')->integer()->minValue(1)->maxValue(500)
                     ->helperText('Leave empty to share the date’s capacity.'),
                 TextInput::make('sort')->integer()->default(0),
@@ -54,6 +60,8 @@ class TiersRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('name'),
                 TextColumn::make('price_minor')->label('Price')->formatStateUsing(fn (int $state): string => Money::format($state)),
+                TextColumn::make('promotion_price_minor')->label('Promotion price')->placeholder('None')
+                    ->formatStateUsing(fn (int $state, RideEventTier $record): string => Money::format($state).' ('.($record->wasPriceMinor() !== null ? 'running' : ($record->event->promotion_starts_at?->isFuture() ? 'not started' : 'ended')).')'),
                 TextColumn::make('seats_per_occurrence')->label('Places per date')->placeholder('Shared'),
             ])
             ->headerActions([CreateAction::make()->label('Add price')])

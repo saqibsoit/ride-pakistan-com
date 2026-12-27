@@ -22,6 +22,7 @@ final class EventPageTexts
         'details_intro' => '',
         'price_unit' => 'per person',
         'price_note' => '',
+        'promotion_label' => 'Promotion price',
         'closing_line' => '',
         'closing_questions' => 'Questions?',
         // Headings

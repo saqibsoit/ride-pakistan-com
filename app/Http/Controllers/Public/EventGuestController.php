@@ -145,7 +145,7 @@ final class EventGuestController extends Controller
             }
 
             $people[] = ['tier_id' => $tier->id, 'name' => $name, 'answers' => array_map('strval', (array) ($person['answers'] ?? []))];
-            $subtotal += $tier->price_minor;
+            $subtotal += $tier->currentPriceMinor();
         }
 
         if (! $slot instanceof Slot || $people === []) {

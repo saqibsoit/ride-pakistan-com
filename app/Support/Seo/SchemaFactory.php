@@ -267,13 +267,17 @@ final class SchemaFactory
                 $offer = Schema::offer()
                     ->name($tier->name)
                     ->url($url)
-                    ->price(Money::decimal($tier->price_minor))
+                    ->price(Money::decimal($tier->currentPriceMinor()))
                     ->priceCurrency('PKR')
                     ->setProperty('availability', $stock)
                     ->seller(Schema::organization()->identifier(self::organizationId()));
 
                 if ($event->booking_opens_at !== null) {
                     $offer->validFrom($event->booking_opens_at->setTimezone($tz)->toIso8601String());
+                }
+
+                if ($tier->wasPriceMinor() !== null && $event->promotion_ends_at !== null) {
+                    $offer->priceValidUntil($event->promotion_ends_at->subSecond()->setTimezone($tz)->toDateString());
                 }
 
                 $offers[] = $offer;

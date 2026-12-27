@@ -14,6 +14,7 @@
     'category' => null,
     'description' => null,
     'priceMinor' => null,
+    'wasMinor' => null,
     'priceUnit' => 'per rider',
     'featured' => false,
     'duration' => null,
@@ -43,7 +44,7 @@
         @endif
         @if ($priceMinor !== null)
             <x-badge variant="price" class="absolute bottom-4 left-4">
-                <x-money :minor="$priceMinor" class="font-bold" />@if ($priceUnit)&nbsp;{{ $priceUnit }}@endif
+                @if ($wasMinor !== null)<x-was-price :minor="$wasMinor" />&nbsp;@endif<x-money :minor="$priceMinor" class="font-bold" />@if ($priceUnit)&nbsp;{{ $priceUnit }}@endif
             </x-badge>
         @endif
     </div>

@@ -40,7 +40,7 @@ class RideEventsTable
                 TextColumn::make('availability')->label('Dates')
                     ->state(fn (RideEvent $record): string => EventAvailability::for($record)->adminLabel()),
                 TextColumn::make('price')->label('From')
-                    ->state(fn (RideEvent $record): string => Money::format($record->fromPriceMinor()).($record->takesDeposit() ? ' ('.$record->deposit_percent.'% deposit)' : '')),
+                    ->state(fn (RideEvent $record): string => Money::format($record->fromPriceMinor()).($record->fromWasPriceMinor() !== null ? ' (promotion)' : '').($record->takesDeposit() ? ' ('.$record->deposit_percent.'% deposit)' : '')),
                 IconColumn::make('is_featured')->label('Featured')->boolean(),
             ])
             ->filters([

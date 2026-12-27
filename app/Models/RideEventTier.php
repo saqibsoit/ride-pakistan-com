@@ -22,7 +22,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $id
  * @property int $ride_event_id
  * @property string $name
- * @property int $price_minor
+ * @property int $price_minor the normal price; charge currentPriceMinor()
+ * @property int|null $promotion_price_minor paid instead while the event's promotion runs
  * @property int|null $seats_per_occurrence
  * @property int $sort
  * @property-read RideEvent $event
@@ -34,7 +35,7 @@ class RideEventTier extends Model
     use HasFactory, LogsContentActivity;
 
     /** @var list<string> */
-    protected $fillable = ['name', 'price_minor', 'seats_per_occurrence', 'sort'];
+    protected $fillable = ['name', 'price_minor', 'promotion_price_minor', 'seats_per_occurrence', 'sort'];
 
     /**
      * @return BelongsTo<RideEvent, $this>
@@ -42,6 +43,20 @@ class RideEventTier extends Model
     public function event(): BelongsTo
     {
         return $this->belongsTo(RideEvent::class, 'ride_event_id');
+    }
+
+    /** What one person pays now: the promotion price while the event's promotion runs, else the price. */
+    public function currentPriceMinor(): int
+    {
+        return $this->promotion_price_minor !== null && $this->promotion_price_minor < $this->price_minor && $this->event->isPromotionRunning()
+            ? $this->promotion_price_minor
+            : $this->price_minor;
+    }
+
+    /** The normal price to cross out, or null when no promotion runs. */
+    public function wasPriceMinor(): ?int
+    {
+        return $this->currentPriceMinor() < $this->price_minor ? $this->price_minor : null;
     }
 
     /**
@@ -59,6 +74,7 @@ class RideEventTier extends Model
     {
         return [
             'price_minor' => 'integer',
+            'promotion_price_minor' => 'integer',
             'seats_per_occurrence' => 'integer',
             'sort' => 'integer',
         ];

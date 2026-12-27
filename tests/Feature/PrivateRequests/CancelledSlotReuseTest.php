@@ -97,14 +97,16 @@ it('books and pays on the reused slot through FulfilOrder', function (): void {
 });
 
 it('lets the same start be requested and approved again after an unpaid approval lapsed', function (): void {
-    $first = prApprove(prRequest(start: prStart(3, '10:00')));
+    // Once: the jump to pay_by crosses midnight when this runs late in the evening.
+    $start = prStart(3, '10:00');
+    $first = prApprove(prRequest(start: $start));
     $slotId = $first->slot_id;
 
     $this->travelTo($first->pay_by);
     app(ReleaseExpiredHolds::class)->handle();
     expect(Slot::query()->findOrFail($slotId)->status)->toBe(SlotStatus::Cancelled);
 
-    $second = prApprove(prRequest(start: prStart(3, '10:00')));
+    $second = prApprove(prRequest(start: $start));
 
     expect($second->status)->toBe(PrivateRequestStatus::Approved)
         ->and($second->slot_id)->toBe($slotId)

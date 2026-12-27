@@ -1,6 +1,6 @@
 # Cancellation and Refund Policy
 
-Last updated: 22 November 2026
+Last updated: 27 December 2026
 
 This policy applies to all bookings made on ride-pakistan.com, run by Destination Pakistan ("we", "us"). All prices are in Pakistani rupees (PKR).
 
@@ -9,7 +9,7 @@ This policy applies to all bookings made on ride-pakistan.com, run by Destinatio
 - **Cancel at least 48 hours before your session:** you get a full refund to your original payment method, or account credit if you prefer. Message us on WhatsApp or email hello@ride-pakistan.com with your booking reference.
 - **Cancel less than 48 hours before, or don't turn up:** no refund or credit. Your trainer and horse have been reserved for you.
 - **Late arrival:** your session still ends at its scheduled time.
-- **No helmet:** riders must bring their own riding helmet. A rider without one can't ride, and this counts as a no-show.
+- **Helmets:** a riding helmet is optional, but we recommend wearing one. Please bring your own.
 
 ## 2. Packages (8 and 16 classes)
 

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Helmets optional but recommended (2026-12-27)
+- A riding helmet is **optional, but recommended**, everywhere it is mentioned: session pages, FAQ, emails, Horsemanship Day, the terms (§5) and the refund policy (§1). Coming without one is no longer a no-show.
+- Sale prices fit better on event cards and in the booking bar on phones.
+
 ### Event promotion price (2026-12-27)
 - **Event promotions:** a promotion price per event price, with a label and an optional start and end (Promotion tab and Prices, on the event). It starts and ends by itself; the normal price is shown crossed out. Checkout, deposits and search data use the price paid; bookings already made keep theirs.
 - **Horsemanship Day:** "New Year Sale", PKR 10,000 instead of PKR 15,000 for bookings made until the end of 10 January 2027, and the riding helmet is optional.

@@ -32,10 +32,14 @@ it('seeds the daily wording on a fresh install', function (): void {
     expect(Product::query()->where('slug', 'private-session')->value('short_description'))->not->toContain('weekend')
         ->and(Page::query()->where('slug', 'expeditions')->value('answer'))->not->toContain('weekend')
         ->and(dailyTermsText())->toContain('We offer horse riding and horsemanship sessions in Islamabad')
-        ->and(dailyTermsText())->toContain('Last updated: 16 November 2026');
+        ->and(dailyTermsText())->toContain('Last updated: 27 December 2026');
 });
 
 it('rewrites the shipped weekend copy, and down() puts it back', function (): void {
+    // The terms as of 16 November: today's page is dated later (helmets, 2026-12-27).
+    $terms = Page::query()->where('slug', 'terms')->sole();
+    $terms->update(['body' => json_decode(str_replace('27 December 2026', '16 November 2026', (string) json_encode($terms->body)), true)]);
+
     dailyCopyMigration()->down();
 
     expect(Product::query()->where('slug', 'private-session')->value('short_description'))->toContain('on a weekend slot')

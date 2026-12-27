@@ -247,7 +247,7 @@ enum SettingKey: string
             self::PrivatePayHours => 'After approval the customer must pay (card, or upload the bank transfer) within this many hours, or the slot is released and they are told.',
             self::RidingRules => 'One rule per line (helmet, shoes, ...), shown on the prices page and in reminder emails.',
             self::BookingPolicies => 'One policy per line, shown on the prices and session pages. ":cutoff" becomes the cutoff hours; ":min_age" the minimum age.',
-            self::HelmetNotice => 'Riders bring their own helmet. This sentence is the first item of "What to bring" on every session page, in the FAQ (token {helmet}), in booking confirmation emails and in the reminder before a session.',
+            self::HelmetNotice => 'Helmets are optional but recommended. This sentence is the first item of "What to bring" on every session page, in the FAQ (token {helmet}), in booking confirmation emails and in the reminder before a session.',
             self::RefundPolicy => 'The refund policy shown under “Booking policies” on the prices page, folded away behind “Read the full refund policy”. Markdown: ## headings, - lists, **bold**. Keep it in step with the Refund policy page (Content → Pages).',
             self::BankAccountName => 'Account name customers pay by bank transfer. Shown only on the checkout transfer page.',
             self::BankName => 'Bank name for transfers, shown only on the checkout transfer page.',

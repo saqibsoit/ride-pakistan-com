@@ -62,7 +62,7 @@ describe('the texts', function (): void {
         expect($refund['title'])->toBe('Cancellation and Refund Policy')
             ->and($refund['answer'])->toStartWith('This policy applies to all bookings')
             ->and($refund['body'])->toHaveCount(10) // introduction + 9 sections (events added 2026-11-22)
-            ->and($refund['body'][0]['data']['content'])->toStartWith('Last updated: 22 November 2026')
+            ->and($refund['body'][0]['data']['content'])->toStartWith('Last updated: 27 December 2026')
             ->and($refund['body'][1]['data']['heading'])->toBe('1. Single and private sessions')
             ->and($refund['body'][8]['data']['heading'])->toBe('8. Events (camps, workshops and trips)')
             ->and($refund['body'][9]['data']['content'])->toBe("WhatsApp: +92 334 4554500  \nEmail: hello@ride-pakistan.com  \nDestination Pakistan, Plot No. 68, Siddique Trade Centre, Gulberg, Lahore")
@@ -72,7 +72,7 @@ describe('the texts', function (): void {
     });
 
     it('stores the refund policy below its title as the setting', function (): void {
-        expect(LegalPages::refundPolicySetting())->toStartWith('Last updated: 22 November 2026')
+        expect(LegalPages::refundPolicySetting())->toStartWith('Last updated: 27 December 2026')
             ->and(LegalPages::refundPolicySetting())->not->toContain('# Cancellation and Refund Policy')
             ->and(LegalPages::refundPolicySetting())->toContain('## 8. Events (camps, workshops and trips)')->toContain('## 9. Contact');
     });
@@ -208,11 +208,11 @@ describe('at checkout', function (): void {
 });
 
 describe('the guest checkout wording (2026-11-12)', function (): void {
-    /** The page as of 12 November: today's text with the daily sessions change (2026-11-16) put back. */
+    /** The page as of 12 November: today's text with the daily sessions change (2026-11-16) and the date put back. */
     function legalBodyOn12Nov(string $slug): array
     {
         $c = (new ReflectionClass(require database_path('migrations/2026_11_26_100000_update_copy_for_daily_sessions.php')))->getConstants();
-        $back = $slug === 'terms' ? [$c['DATE_NEW'] => $c['DATE_OLD'], $c['TERMS_NEW'] => $c['TERMS_OLD']] : [];
+        $back = $slug === 'terms' ? ['Last updated: 27 December 2026' => $c['DATE_OLD'], $c['TERMS_NEW'] => $c['TERMS_OLD']] : [];
 
         return array_map(fn (array $block): array => ['type' => $block['type'], 'data' => [...$block['data'], 'content' => strtr($block['data']['content'], $back)]], LegalPages::content($slug)['body']);
     }

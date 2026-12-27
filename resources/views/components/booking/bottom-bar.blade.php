@@ -16,14 +16,16 @@
 
 <aside aria-label="Price and booking" {{ $attributes->class('bottom-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-earth/95 pt-3 backdrop-blur-md lg:hidden') }}>
     <div class="wrap flex items-center justify-between gap-4">
-        <p class="flex flex-col leading-tight">
+        <p class="flex max-w-3/5 flex-col leading-tight xs:shrink-0">
             @if ($wasMinor !== null)
                 <span class="text-xs font-semibold text-gold">{{ $promotionLabel }}</span>
-                <x-was-price :minor="$wasMinor" class="text-xs text-sand-dim" />
             @else
                 <span class="text-xs text-sand-dim">From</span>
             @endif
-            <x-money :minor="$fromMinor" class="font-display text-display-xs font-black" />
+            <span class="flex flex-wrap items-baseline gap-x-2">
+                <x-money :minor="$fromMinor" class="font-display text-display-xs font-black" />
+                <x-was-price :minor="$wasMinor" class="text-xs text-sand-dim" />
+            </span>
             @if ($unit)<span class="text-xs text-sand-dim">{{ $unit }}</span>@endif
         </p>
         <x-button :href="$bookHref" :variant="$variant">{{ $label }}</x-button>

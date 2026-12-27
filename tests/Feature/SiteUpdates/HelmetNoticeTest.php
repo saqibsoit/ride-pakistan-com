@@ -18,12 +18,12 @@ use App\Notifications\SessionReminder;
 use Carbon\CarbonImmutable;
 
 /*
- * Prompt 14, item 5: riders bring their own helmet. One setting
+ * Helmets are optional but recommended (decided 2026-12-27). One setting
  * (policies.helmet_notice) feeds the session pages' "What to bring", the
  * FAQ ({helmet}), the booking confirmations and the 24-hour reminder.
  */
 
-const HELMET = 'Please bring your own riding helmet. Riders without a helmet can’t ride.';
+const HELMET = 'A riding helmet is optional, but we recommend wearing one. Please bring your own.';
 
 function helmetPaidOrder(): Order
 {
@@ -45,7 +45,7 @@ it('opens "What to bring" with the helmet notice on every session page', functio
     $html = (string) $this->get('/sessions/'.$slug)->assertOk()->getContent();
 
     expect($html)->toContain('data-helmet-notice')
-        ->and(strpos($html, 'Please bring your own riding helmet'))->toBeGreaterThan(strpos($html, 'What to bring.'));
+        ->and(strpos($html, 'A riding helmet is optional'))->toBeGreaterThan(strpos($html, 'What to bring.'));
 })->with(['single-session', 'private-session', '8-class-package', '16-class-package']);
 
 it('answers "What should I wear?" with the helmet notice', function (): void {
@@ -80,7 +80,7 @@ it('is in the booking confirmations and the reminder', function (): void {
     ];
 
     foreach ($emails as $html) {
-        expect($html)->toContain('Before you come')->toContain('Please bring your own riding helmet. Riders without a helmet can’t ride.');
+        expect($html)->toContain('Before you come')->toContain('A riding helmet is optional, but we recommend wearing one. Please bring your own.');
     }
 });
 

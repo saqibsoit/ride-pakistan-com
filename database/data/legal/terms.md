@@ -1,6 +1,6 @@
 # Terms and Conditions
 
-Last updated: 16 November 2026
+Last updated: 27 December 2026
 
 These terms apply when you use ride-pakistan.com or book a session with Ride Pakistan. Ride Pakistan is run by Destination Pakistan, Plot No. 68, Siddique Trade Centre, Gulberg, Lahore ("we", "us"). By booking, you agree to these terms, our Cancellation and Refund Policy and our Privacy Policy.
 
@@ -28,7 +28,7 @@ Riders under 18 can only ride with the consent of a parent or guardian, given at
 
 Horse riding involves risk, even when everyone is careful. Horses can move suddenly, and falls can cause injury. By booking, you accept these risks. To keep everyone safe:
 
-- Bring your own properly fitted riding helmet and wear it whenever you are mounted. Wear closed shoes and long trousers.
+- A riding helmet is optional, but we recommend wearing a properly fitted one whenever you are mounted. Please bring your own. Wear closed shoes and long trousers.
 - Tell us before your session about any medical condition, injury or pregnancy that could affect your riding.
 - Follow the trainer's instructions at all times.
 - Do not ride under the influence of alcohol or drugs.

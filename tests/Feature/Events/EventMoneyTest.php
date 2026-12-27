@@ -150,6 +150,9 @@ it('lets an admin mark the balance paid in cash, and only an admin', function ()
 });
 
 it('sends one balance reminder before it is due', function (): void {
+    // After 23:00 Pakistan time, tomorrow 23:00 is under 24 hours away and bookings have closed.
+    $this->travelTo(CarbonImmutable::parse('today 09:00', 'Asia/Karachi'));
+
     $event = RideEvent::factory()->published()->deposit(50)->create();
     $order = paidEventOrder($this, $event, eventDate($event, days: 1, hour: 23), 1);
 

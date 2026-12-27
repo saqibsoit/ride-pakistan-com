@@ -97,7 +97,7 @@
 
     <section id="trainer" class="bg-earth-2 py-section" aria-labelledby="trainer-title">
         <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-20">
-            <x-img src="tent.jpg" alt="A horse in a blanket seen through a tent opening at dusk" sizes="(min-width: 48rem) 34rem, 100vw" class="aspect-3/4 w-full object-cover" />
+            <x-img src="omar.jpg" :alt="$facts->trainer().' in a cowboy hat, riding a dark horse with a brown horse alongside'" sizes="(min-width: 48rem) 34rem, 100vw" class="aspect-3/4 w-full object-cover" />
             <div>
                 <h2 id="trainer-title" class="mb-7 text-display-xl">Meet {{ $facts->trainer() }}.</h2>
                 <div class="flex flex-col gap-4.5">
